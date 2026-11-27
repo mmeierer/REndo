@@ -1,4 +1,3 @@
-#' @importFrom Formula as.Formula
 #' @importFrom stats terms formula
 copulajams_fit <- function(F.formula, data, cdf, verbose) {
   # Model parts ------------------------------------------------------------------------

@@ -175,18 +175,55 @@ performance (Liengaard et al. 2025).
 
 \subsection{Formula interface}{
 
-The \code{formula} argument follows a two part notation separated by \code{|}.
-The first part specifies the structural model (e.g \code{y ~ X + P}).
-The second part identifies the continuous endogenous regressors:
+The formula follows a multi-part notation with 3 or 4 right-hand sides (RHS),
+each separated by \code{|}:
 
-\preformatted{y ~ X + P | P                          # one endo}
-\preformatted{y ~ X + P1 + log(P2) | P1 + log(P2)    # two endo}
-\preformatted{y ~ W + Z + P + P:W | P                # interaction}
+\preformatted{y ~ model | endo (P) | continuous exo (W) | discrete exo for strata (Z)}
+\itemize{
+\item 1st RHS: Structural model passed to \code{lm()} as written, together with generated
+correction terms.
+\item 2nd RHS: Endogenous regressors to build \eqn{P}. Numeric, at least 1 term.
+\item 3rd RHS: Continuous exogenous regressors to build \eqn{W}. Numeric. Mandatory, put
+exactly \code{0} if there are none.
+\item 4th RHS: Discrete exogenous regressors as factors (incl ordered), from which the
+strata are built. Optional, leave out or \code{0} if there are none.
+}
 
-Continuous exogenous regressors \eqn{W} enter the variance-covariance matrix
-computation. The discrete exogenous regressors \eqn{Z} activate stratification
-and must be of class \code{factor}. If  \eqn{Z} is numeric, it first needs to be
-converted to factor: \code{data$Z <- as.factor(data$Z)}.
+Rules for the 2nd, 3rd, and 4th RHS:
+\itemize{
+\item \eqn{P} and \eqn{W} matrices are built from the terms exactly as written:
+\code{log(P)} uses the log of \code{P}, not untransformed \code{P}.
+\item every variable also has to be in the 1st RHS. Only the variable, not the term:
+\code{log(P)} in the 1st RHS and \code{P} in the 2nd RHS is fine.
+\item one variable per term, every variable only once, no interactions.
+}
+
+If there are multiple factors in the 4th RHS, they are combined like a "group by":
+Each stratum holds the observations with the same values in all of these factors.
+Example: \code{Z1} (levels a, b) and \code{Z2} (levels x, y) give the 4 strata \code{"Z1=a, Z2=x"},
+\code{"Z1=a, Z2=y"}, \code{"Z1=b, Z2=x"}, and \code{"Z1=b, Z2=y"}.
+Every stratum gets its own correction term and coefficient, e.g. \code{P_cop[Z1=a, Z2=x]}.
+
+Variables only in the 1st RHS are regular regressors and are not used for the correction.
+
+Some examples:
+
+\preformatted{y ~ P + W + Z | P | W | Z                # all roles}
+\preformatted{y ~ P + W | P | W                        # no strata}
+\preformatted{y ~ P + Z | P | 0 | Z                    # no continuous exogenous}
+\preformatted{y ~ P + W + Z1 + Z2 | P | W | Z1 + Z2    # strata: combinations of Z1 and Z2}
+\preformatted{y ~ log(P1) + W | P1 | W                 # correction (matrix P) built from P1}
+\preformatted{y ~ log(P1) + W | log(P1) | W            # correction (matrix P) built from log(P1)}
+\preformatted{y ~ P1 + log(P2) + W | P1 + log(P2) | W  # several endogenous}
+\preformatted{y ~ P1 + P2 + W + P1:W | P1 + P2 | W     # interactions only in the 1st RHS}
+\preformatted{y ~ P + I(P^2) + W | P | W               # P only once, also if in several terms in 1st RHS}
+\preformatted{y ~ P + W + Z | P | W                    # factor Z as regular regressor, not strata}
+
+Not valid:
+
+\preformatted{y ~ X + P | P                            # 3rd RHS missing}
+\preformatted{y ~ P + I(P^2) + W | P + I(P^2) | W      # Variable P twice in 2nd RHS}
+\preformatted{y ~ P + W | P | W | Z                    # Z not in the 1st RHS}
 }
 
 \subsection{Bootstrap inference}{

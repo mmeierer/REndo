@@ -5,3 +5,4 @@ doc
 .RData
 inst/doc
 .positai
+.DS_Store
