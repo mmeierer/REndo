@@ -203,6 +203,8 @@ Each stratum holds the observations with the same values in all of these factors
 Example: \code{Z1} (levels a, b) and \code{Z2} (levels x, y) give the 4 strata \code{"Z1=a, Z2=x"},
 \code{"Z1=a, Z2=y"}, \code{"Z1=b, Z2=x"}, and \code{"Z1=b, Z2=y"}.
 Every stratum gets its own correction term and coefficient, e.g. \code{P_cop[Z1=a, Z2=x]}.
+Each stratum needs more observations than the 2nd and 3rd RHS have terms together
+(\code{ncol(P) + ncol(W)}) for the variance-covariance matrix to be invertible.
 
 Variables only in the 1st RHS are regular regressors and are not used for the correction.
 
