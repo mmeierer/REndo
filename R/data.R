@@ -543,8 +543,8 @@
 #'   `W` follows Beta(2,2) (slightly non-normal continuous exogenous regressor)
 #'   `Z` follows Bernoulli(0.5) (binary exogenous regressor).
 #'
-#'   Please note that `Z` is stored as a factor, as required by the JAMS
-#'   method [copulaJAMS()].
+#'   `Z` is stored as a factor, as required to stratify by it in
+#'   [copulaJAMS()].
 #'
 #'   The true parameter values are `mu = 1` (intercept),
 #'   `alpha1 = -1` (`P1`), `alpha2 = 1` (`P2`),
@@ -566,10 +566,11 @@
 #' - `W`: a numeric vector continuous and exogenous that follows
 #'   a Beta(2,2) distribution. Correlated with `P1` and `P2`
 #'   but uncorrelated with the structural error. `W` enters the
-#'   variance-covariance matrix computation.
+#'   variance-covariance matrix computation when specified in the
+#'   3rd RHS of the formula.
 #' - `Z`: a factor with levels 0 and 1, binary exogenous regressor.
-#'   This activates the stratified copula
-#'   correction (eq. 20-21): \eqn{\rho = 0.4} for `Z = 0` and
+#'   Used to stratify the copula correction (eq. 20-21) when specified
+#'   in the 4th RHS of the formula: \eqn{\rho = 0.4} for `Z = 0` and
 #'   \eqn{\rho = 0.6} for `Z = 1`.
 #'
 #' @template template_references_liengaard2025

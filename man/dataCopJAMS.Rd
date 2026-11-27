@@ -20,10 +20,11 @@ when \code{Z = 0} and \eqn{\rho = 0.6} when \code{Z = 1}.
 \item \code{W}: a numeric vector continuous and exogenous that follows
 a Beta(2,2) distribution. Correlated with \code{P1} and \code{P2}
 but uncorrelated with the structural error. \code{W} enters the
-variance-covariance matrix computation.
+variance-covariance matrix computation when specified in the
+3rd RHS of the formula.
 \item \code{Z}: a factor with levels 0 and 1, binary exogenous regressor.
-This activates the stratified copula
-correction (eq. 20-21): \eqn{\rho = 0.4} for \code{Z = 0} and
+Used to stratify the copula correction (eq. 20-21) when specified
+in the 4th RHS of the formula: \eqn{\rho = 0.4} for \code{Z = 0} and
 \eqn{\rho = 0.6} for \code{Z = 1}.
 }
 }
@@ -49,8 +50,8 @@ The marginal distributions are:
 \code{W} follows Beta(2,2) (slightly non-normal continuous exogenous regressor)
 \code{Z} follows Bernoulli(0.5) (binary exogenous regressor).
 
-Please note that \code{Z} is stored as a factor, as required by the JAMS
-method \code{\link[=copulaJAMS]{copulaJAMS()}}.
+\code{Z} is stored as a factor, as required to stratify by it in
+\code{\link[=copulaJAMS]{copulaJAMS()}}.
 
 The true parameter values are \code{mu = 1} (intercept),
 \code{alpha1 = -1} (\code{P1}), \code{alpha2 = 1} (\code{P2}),
