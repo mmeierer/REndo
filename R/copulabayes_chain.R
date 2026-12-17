@@ -80,3 +80,18 @@ copulabayes_chain_build_matrix <- function(l.colnames, num.iterations) {
     dimnames = list(NULL, names.cols)
   ))
 }
+
+
+# Draws that are left after burn-in and thinning
+# - Use conda::window(): dont use custom math
+# - chain: Full coda chain, starting values as iter 0
+# - burnin: Drop the starting values and iterations 1 up to `burnin`
+# - thin: Of the remaining iters, keep the first and then every n-th
+#
+# Example: 10 iterations, burnin = 4, thin = 2 keeps iterations 5, 7, 9
+#
+#' @importFrom stats window
+copulabayes_chain_retained_draws <- function(chain, burnin, thin) {
+  # Use coda::window()
+  return(window(chain, start = burnin + 1, thin = thin))
+}

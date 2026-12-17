@@ -330,9 +330,16 @@ copulaBayes <- function(
     copulabayes_mcmc_iwls(y = y, z = z, x = x, num.iterations = num.iterations, verbose = verbose)
   }
 
+  # start=0: First row is start values and not a draw/iteration,
+  # hence first obs = iteration number 0
+  chain.full <- coda::mcmc(chain.full, start = 0)
+
   # Burn-in and thinning
-  idx.keep <- seq(burnin + 2L, num.iterations + 1L, by = thin)
-  chain <- chain.full[idx.keep, , drop = FALSE]
+  chain <- copulabayes_chain_retained_draws(
+    chain = chain.full,
+    burnin = burnin,
+    thin = thin
+  )
 
   # Param names in chain
   l.colnames <- copulabayes_chain_colnames(

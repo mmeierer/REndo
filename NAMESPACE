@@ -160,7 +160,8 @@ importFrom(stats,
   update,
   update.formula,
   var,
-  vcov
+  vcov,
+  window
 )
 importFrom(utils,
   getFromNamespace,
