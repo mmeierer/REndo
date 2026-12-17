@@ -244,7 +244,7 @@
 #' @md
 #' @export
 #'
-#' @importFrom stats coef model.frame model.matrix model.response formula sd quantile terms na.fail
+#' @importFrom stats terms
 #' @importFrom Formula as.Formula
 copulaBayes <- function(
   formula,
