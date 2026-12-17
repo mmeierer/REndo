@@ -48,6 +48,23 @@ is proposed using a Laplace approximation to the log-posterior of \eqn{\log\sigm
 
 \item{verbose}{Show details about the running of the function.}
 }
+\value{
+An object of class \code{rendo.copula.bayes} which is a list that contains:
+\item{\code{formula}}{The formula given to specify the fitted model.}
+\item{\code{model}}{The model.frame used for model fitting.}
+\item{\code{terms}}{The terms object used for model fitting.}
+\item{\code{coefficients}}{A named vector with posterior means of the coefficients, the error variance (\code{sigma2}), and the copula correlation of each endogenous regressor with the error (\code{rho_<name>}).}
+\item{\code{names.main.coefs}}{A vector specifying which coefficients are from the model. For internal usage.}
+\item{\code{fitted.values}}{Fitted values of the structural model.}
+\item{\code{residuals}}{The structural residuals.}
+\item{\code{chain}}{The full chain as \code{coda::mcmc} object, including the starting values (iteration 0) and the burn-in. Besides the coefficients, it also contains the other copula correlations (\code{cor[<name>,<name>]}) and the prior variances of the coefficients (\code{priorvar[<name>]}).}
+\item{\code{settings}}{A list with the sampler settings: \code{method}, \code{num.iterations}, \code{burnin}, and \code{thin}.}
+\item{\code{labels.endo}}{The term labels of the endogenous regressors.}
+\item{\code{labels.exo}}{The term labels of the exogenous regressors.}
+
+Use \code{as.mcmc()} to get the draws after burn-in and thinning, for example for
+further diagnostics with the \pkg{coda} package.
+}
 \description{
 Fits the Bayesian in a one-step Gaussian copula endogeneity correction.
 The method treats the marginal distributions of all regressors, the full copula
@@ -225,6 +242,9 @@ res_bayes <- copulaBayes(
 )
 summary(res_bayes)
 plot(res_bayes, which = "both")
+
+# Use the fitted object with the coda package: Draws after burn-in and thinning
+coda::HPDinterval(as.mcmc(res_bayes))
 
 # Example 2: Multiple endogenous and exogenous regressors
 # extension of example 1

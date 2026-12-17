@@ -177,6 +177,8 @@
 #' \preformatted{y ~ X + Z1 + Z2 | Z1 + Z2 #two endogenous regressors}
 #'
 #'
+#' @eval doc_rendocopulabayes_return()
+#'
 #' @template template_references_parkgupta2012
 #'
 #'
@@ -215,6 +217,9 @@
 #' )
 #' summary(res_bayes)
 #' plot(res_bayes, which = "both")
+#'
+#' # Use the fitted object with the coda package: Draws after burn-in and thinning
+#' coda::HPDinterval(as.mcmc(res_bayes))
 #'
 #' # Example 2: Multiple endogenous and exogenous regressors
 #' # extension of example 1
