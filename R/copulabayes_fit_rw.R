@@ -75,8 +75,6 @@ copulabayes_mcmc_rw <- function(y, z, x, num.iterations, verbose) {
   # Chain storage: one row per iteration.
   # Column layout (fixed throughout)
   n.copula.cor <- copula.dim * (copula.dim - 1L) / 2L
-  n.hyper <- 1L + K + L
-  n.coef <- 1L + K + L #alpha + delta+ beta
 
   col.intercept <- 1L #intercept alpha
   col.coef.endo <- 1L + seq_len(K) #delta_1,...,delta_K (endo coefficients)
@@ -102,9 +100,14 @@ copulabayes_mcmc_rw <- function(y, z, x, num.iterations, verbose) {
     integer(0L)
   }
 
-  n.cols <- tail(col.copula.cor, 1L) + n.hyper
-
-  chain <- matrix(NA_real_, nrow = num.iterations + 1L, ncol = n.cols)
+  l.colnames <- copulabayes_chain_colnames(
+    names.endo = colnames(z),
+    names.exo = colnames(x)
+  )
+  chain <- copulabayes_chain_build_matrix(
+    l.colnames = l.colnames,
+    num.iterations = num.iterations
+  )
 
   #Input first row with the starting values
   chain[1L, col.intercept] <- intercept.cur

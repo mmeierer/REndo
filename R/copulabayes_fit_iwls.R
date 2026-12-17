@@ -54,7 +54,6 @@ copulabayes_mcmc_iwls <- function(y,z,x,num.iterations,verbose){
   # chain storage (same as RW)
 
   n.copula.cor <- copula.dim * (copula.dim - 1L) / 2L
-  n.hyper <- 1L + K + L
   col.intercept <- 1L
   col.coef.endo <- 1L + seq_len(K)
 
@@ -76,9 +75,14 @@ copulabayes_mcmc_iwls <- function(y,z,x,num.iterations,verbose){
     col.var.beta <- integer(0L)
   }
 
-  n.cols <- tail(col.copula.cor, 1L) + n.hyper
-
-  chain <- matrix(NA_real_, nrow = num.iterations + 1L, ncol = n.cols)
+  l.colnames <- copulabayes_chain_colnames(
+    names.endo = colnames(z),
+    names.exo = colnames(x)
+  )
+  chain <- copulabayes_chain_build_matrix(
+    l.colnames = l.colnames,
+    num.iterations = num.iterations
+  )
   chain[1L, col.intercept] <- intercept.cur
   chain[1L, col.coef.endo] <- coef.endo.cur
 
