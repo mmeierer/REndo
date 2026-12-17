@@ -197,20 +197,3 @@ plot.rendo.copula.bayes <- function(x, which = c("structural", "rho", "both"), .
 
   invisible(x)
 }
-
-
-
-#' @export
-coef.rendo.copula.bayes <- function(object, ...) {
-  object$post.mean
-}
-
-#' @export
-residuals.rendo.copula.bayes <- function(object, ...) {
-  object$residuals
-}
-
-#' @export
-fitted.rendo.copula.bayes <- function(object, ...) {
-  object$fitted.values
-}
