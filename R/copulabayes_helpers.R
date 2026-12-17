@@ -351,6 +351,7 @@ copulabayes_draw_W <- function(scores.endo, scores.exo, scores.err,
 # - y: Response (y)
 # - z: endogenous regressors
 # - x: exogenous regressors
+# - mf: model.frame of the structural model, from which y, z, x are built
 #
 # - Single model.frame: All parts share the same rows
 # - na.fail: Not dropping any row
@@ -408,6 +409,7 @@ copulabayes_build_model_parts <- function(F.formula, data) {
   return(list(
     y = y,
     z = z,
-    x = x
+    x = x,
+    mf = mf.main
   ))
 }
