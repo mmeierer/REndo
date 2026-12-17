@@ -271,6 +271,10 @@ copulaBayes <- function(
     allowed.classes.endo = "numeric",
     allowed.classes.exo = "numeric"
   ))
+  check_err_msg(checkinput_copulabayes_formula_forbidden_names(
+    formula = formula,
+    data = data
+  ))
 
   check_err_msg(checkinput_copulabayes_numiterations_burnin_thin(
     num.iterations = num.iterations,

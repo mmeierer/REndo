@@ -68,3 +68,27 @@ checkinput_copulabayes_method <- function(method, allowed.methods) {
 
   return(c())
 }
+
+
+# May not name like the params in the chain
+# - param / col positions are selected by name
+# - Exact name: "sigma2", "error"
+# - Starts with: "rho_", "cor[", "priorvar["
+#
+#' @importFrom Formula as.Formula
+#' @importFrom stats terms
+checkinput_copulabayes_formula_forbidden_names <- function(formula, data) {
+  F.formula <- as.Formula(formula)
+  labels.main <- labels(terms(F.formula, data = data, lhs = 0, rhs = 1))
+
+  regex.forbidden <- "^(sigma2$|error$|rho_|cor\\[|priorvar\\[)"
+  if (any(grepl(pattern = regex.forbidden, x = labels.main))) {
+    # fmt: skip
+    return(paste0(
+      "Regressors may not be named 'sigma2' or 'error', ",
+      "or start with 'rho_', 'cor[' or 'priorvar['."
+    ))
+  }
+
+  return(c())
+}
