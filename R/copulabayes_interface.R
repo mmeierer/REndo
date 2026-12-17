@@ -330,31 +330,24 @@ copulaBayes <- function(
   idx.keep <- seq(burnin + 2L, num.iterations + 1L, by = thin)
   chain <- chain.full[idx.keep, , drop = FALSE]
 
-  col.intercept <- attr(chain.full, "col.intercept")
-  col.coef.endo <- attr(chain.full, "col.coef.endo")
-  col.coef.exo <- attr(chain.full, "col.coef.exo")
-  col.copula.cor <- attr(chain.full, "col.copula.cor")
-  col.error.var <- attr(chain.full, "col.error.var")
-  K <- attr(chain.full, "K")
-  L <- attr(chain.full, "L")
-  copula.dim <- attr(chain.full, "copula.dim")
-
-  coef.names <- c(
-    "(Intercept)",
-    paste0(colnames(z), "_endo"),
-    if (L > 0) paste0(colnames(x), "_exo") else character(0),
-    "sigma2"
+  # Param names in chain
+  l.colnames <- copulabayes_chain_colnames(
+    names.endo = colnames(z),
+    names.exo = colnames(x)
   )
-  structure.cols <- c(col.intercept, col.coef.endo, col.coef.exo, col.error.var)
 
-  chain.struct <- chain[, structure.cols, drop = FALSE]
-  colnames(chain.struct) <- coef.names
+  names.struct <- c(
+    l.colnames$intercept,
+    l.colnames$endo,
+    l.colnames$exo,
+    l.colnames$sigma2
+  )
+
+  chain.struct <- chain[, names.struct, drop = FALSE]
 
   #endogenous and error copula correction draws
 
-  idx.rho.endo <- (copula.dim - 1L) * (copula.dim - 2L) / 2L + seq_len(K)
-  chain.rho <- chain[, col.copula.cor[idx.rho.endo], drop = FALSE]
-  colnames(chain.rho) <- paste0("rho_", colnames(z))
+  chain.rho <- chain[, l.colnames$rho, drop = FALSE]
 
   # Posterior summaries
   post.mean <- colMeans(chain.struct)
@@ -364,9 +357,9 @@ copulaBayes <- function(
 
   # Structural fitted values and residuals
   #posterior mean (pm)
-  intercept.pm <- post.mean["(Intercept)"]
-  coef.endo.pm <- post.mean[paste0(colnames(z), "_endo")]
-  coef.exo.pm <- if (L > 0) post.mean[paste0(colnames(x), "_exo")] else numeric(0)
+  intercept.pm <- post.mean[l.colnames$intercept]
+  coef.endo.pm <- post.mean[l.colnames$endo]
+  coef.exo.pm <- if (ncol(x) > 0) post.mean[l.colnames$exo] else numeric(0)
 
   fitted.values <- as.vector(intercept.pm + z %*% coef.endo.pm + x %*% coef.exo.pm)
   residuals <- y - fitted.values

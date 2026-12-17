@@ -332,13 +332,5 @@ copulabayes_mcmc_iwls <- function(y,z,x,num.iterations,verbose){
         chain[i + 1L, col.var.beta[l]] <- 1 / rgamma(1L, shape = 0.501, rate = (coef.exo.cur[l]^2 + 0.002) / 2)
   }
 
-  attr(chain, "col.intercept") <- col.intercept
-  attr(chain, "col.coef.endo") <- col.coef.endo
-  attr(chain, "col.coef.exo")  <- col.coef.exo
-  attr(chain, "col.error.var") <- col.error.var
-  attr(chain, "col.copula.cor") <- col.copula.cor
-  attr(chain, "K") <- K
-  attr(chain, "L") <- L
-  attr(chain, "copula.dim") <- copula.dim
   return(chain)
 }

@@ -286,14 +286,5 @@ copulabayes_mcmc_rw <- function(y, z, x, num.iterations, verbose) {
     }
   }
 
-  attr(chain, "col.intercept") <- col.intercept
-  attr(chain, "col.coef.endo") <- col.coef.endo
-  attr(chain, "col.coef.exo") <- col.coef.exo
-  attr(chain, "col.error.var") <- col.error.var
-  attr(chain, "col.copula.cor") <- col.copula.cor
-  attr(chain, "K") <- K
-  attr(chain, "L") <- L
-  attr(chain, "copula.dim") <- copula.dim
-
   return(chain)
 }
