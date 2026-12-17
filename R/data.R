@@ -521,3 +521,53 @@
 #' @template template_author_kimberlylew
 #' @md
 "dataCopIMAMultiEndo"
+
+
+#' @title Simulated Dataset for copulaBayes
+#' @description A dataset simulated following the DGP of Section 4.1,
+#'   Equations (12) to (16) of Haschka (2025). The data has one endogenous regressor
+#'   \eqn{z_i} and one exogenous \eqn{x_i} variable, both being correlated with each other
+#'   \eqn{\rho_{xz} = 0.3}.
+#'
+#' @usage data("dataCopBayes")
+#' @format A data frame with 1000 observations on 3 variables:
+#' - `y`: a numeric vector representing the dependent
+#'     variable.
+#' - `z`: a numeric endogenous vector, following a lognormal(0,1) distribution
+#'     Correlated with the structural error with \eqn{\rho_{ze} = 0.7} and with `x` with
+#'     \eqn{\rho_{xz} = 0.3}.
+#' - `x`: a numeric exogenous vector, following a normal distribution \eqn{N(0,1)}.
+#'     Correlated with `z` (\eqn{\rho_{xz} = 0.3}) but uncorrelated with the structural
+#'     error (\eqn{\rho_{xe} = 0}).
+#'
+#' @template template_references_haschka2025bayes
+#' @template template_author_kimberlylew
+#' @md
+"dataCopBayes"
+
+#' @title Simulated Dataset for copulaBayes - Multiple Endogenous and Exogenous Regressors
+#' @description A dataset simulated as an extension to `dataCopBayes`
+#'  with \eqn{K = 2} endogenous and \eqn{L = 2} exogenous regressors.
+#'  The dataset is generated to show that the method supports different marginal distributions
+#'  for different endogenous regressors simultaneously.
+#'
+#' @usage data("dataCopBayesMulti")
+#' @format A data frame with 2000 observations on 5 variables:
+#' - `y`: a numeric vector representing the dependent variable.
+#' - `z1`: a numeric endogenous vector following a lognormal(0,1) distribution.
+#'   Correlated with the structural error (\eqn{\rho_{z_1 e} = 0.6}) and with `x1`
+#'     (\eqn{\rho_{x_1 z_1} = 0.2}).
+#' - `z2`: a numeric endogenous vector following a Gamma(2,1) distribution.
+#'   Correlated with the structural error (\eqn{\rho_{z_2 e} = 0.5}) and with `x2`
+#'     (\eqn{\rho_{x_2 z_2} = 0.2}).
+#' - `x1`: a numeric exogenous vector following a \eqn{N(0,1)} distribution. Correlated with `z1`
+#'     (\eqn{\rho_{x_1 z_1} = 0.2}).
+#' - `x2`: a numeric exogenous vector following a \eqn{N(0,1)} distribution.
+#'   Correlated with `z2` (\eqn{\rho_{x_2 z_2} = 0.2}).
+#'
+#' @template template_references_haschka2025bayes
+#' @seealso [dataCopBayes] for the single-endogenous
+#'   regressor version following the paper DGP exactly.
+#' @template template_author_kimberlylew
+#' @md
+"dataCopBayesMulti"

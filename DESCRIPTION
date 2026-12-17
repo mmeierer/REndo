@@ -30,6 +30,7 @@ NeedsCompilation: yes
 Depends:
     R (>= 3.5)
 Imports:
+    graphics (>= 3.4),
     methods (>= 3.4),
     stats (>= 3.4),
     utils (>= 3.4),
@@ -45,7 +46,9 @@ Imports:
     Rcpp (>= 1.0.3), 
     lmtest (>= 0.9-35),
     np (>= 0.80-1),
-    ks (>= 1.10.0)
+    ks (>= 1.10.0),
+    MCMCpack (>= 1.7-1),
+    coda (>= 0.19-4.1)
 Suggests:
     testthat (>= 3.1.5),
     covr,
