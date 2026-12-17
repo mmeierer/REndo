@@ -1,41 +1,6 @@
 #' @importFrom coda as.mcmc effectiveSize geweke.diag
 #' @importFrom stats sd quantile
 #' @export
-print.rendo.copula.bayes <- function(x, ...) {
-  cat("Bayesian Gaussian Copula Endogeneity Correction \n")
-  cat(rep("-", 60), "\n", sep = "")
-
-  cat("\nCall:\n")
-  print(x$call)
-
-  cat("\nSampler:", if (x$method == "RW")
-    "Adaptive random walk MH"
-    else "IWLS", "\n")
-
-  cat("Endogenous regressor(s):", paste(x$names.endo.regs, collapse = ", "), "\n")
-  cat("Observations:", x$n.obs, "\n")
-
-  cat("\nPosterior means (structural parameters):\n")
-  print(round(x$post.mean, 4))
-
-  cat(
-    "\n",
-    x$n.draws,
-    " draws retained from ",
-    x$n.iterations,
-    " iterations (burnin = ",
-    x$burnin,
-    ", thin = ",
-    x$thin,
-    ").\n",
-    sep = ""
-  )
-  cat("Run summary() for full posterior summaries and convergence diagnostics.\n")
-  invisible(x)
-}
-
-
-#' @export
 summary.rendo.copula.bayes <- function(object, ...) {
   #summary method: full posterior summaries and convergence diagnostics
 
