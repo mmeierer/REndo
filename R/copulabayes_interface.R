@@ -301,8 +301,6 @@ copulaBayes <- function(
     )
   }
 
-  names.endo.regs <- labels.endo
-
   l.parts <- copulabayes_build_model_parts(
     F.formula = F.formula,
     data = data
@@ -334,65 +332,40 @@ copulaBayes <- function(
   # hence first obs = iteration number 0
   chain.full <- coda::mcmc(chain.full, start = 0)
 
-  # Burn-in and thinning
-  chain <- copulabayes_chain_retained_draws(
+  # Coefs: Posterior means of the structural model
+  chain.retained <- copulabayes_chain_retained_draws(
     chain = chain.full,
     burnin = burnin,
     thin = thin
   )
+  # labels.main: Same order as in formula
+  names.coefs <- c("(Intercept)", labels.main)
+  coefficients <- colMeans(chain.retained[, names.coefs, drop = FALSE])
 
-  # Param names in chain
-  l.colnames <- copulabayes_chain_colnames(
-    names.endo = colnames(z),
-    names.exo = colnames(x)
-  )
-
-  names.struct <- c(
-    l.colnames$intercept,
-    l.colnames$endo,
-    l.colnames$exo,
-    l.colnames$sigma2
-  )
-
-  chain.struct <- chain[, names.struct, drop = FALSE]
-
-  #endogenous and error copula correction draws
-
-  chain.rho <- chain[, l.colnames$rho, drop = FALSE]
-
-  # Posterior summaries
-  post.mean <- colMeans(chain.struct)
-  post.sd <- apply(chain.struct, 2, sd)
-  post.lo <- apply(chain.struct, 2, quantile, probs = 0.025)
-  post.hi <- apply(chain.struct, 2, quantile, probs = 0.975)
-
-  # Structural fitted values and residuals
-  #posterior mean (pm)
-  intercept.pm <- post.mean[l.colnames$intercept]
-  coef.endo.pm <- post.mean[l.colnames$endo]
-  coef.exo.pm <- if (ncol(x) > 0) post.mean[l.colnames$exo] else numeric(0)
-
-  fitted.values <- as.vector(intercept.pm + z %*% coef.endo.pm + x %*% coef.exo.pm)
+  # Fitted vals and residuals of structural model
+  # cannot use model.matrix(): Sampler always assumes intercept, but formula might not
+  # have one.
+  # use names.coef to bring X to same order as coefs
+  X <- cbind("(Intercept)" = 1, z, x)[, names.coefs, drop = FALSE]
+  fitted.values <- drop(X %*% coefficients)
   residuals <- y - fitted.values
 
   return(new_rendo_copulabayes(
     call = cl,
     F.formula = F.formula,
-    chain = chain,
-    chain.struct = chain.struct,
-    chain.rho = chain.rho,
-    post.mean = post.mean,
-    post.sd = post.sd,
-    post.lo = post.lo,
-    post.hi = post.hi,
+    mf = l.parts$mf,
+    coefficients = coefficients,
     fitted.values = fitted.values,
     residuals = residuals,
-    names.endo.regs = names.endo.regs,
-    n.iterations = num.iterations,
-    burnin = burnin,
-    thin = thin,
-    n.obs = length(y),
-    n.draws = nrow(chain),
-    method = method
+    chain = chain.full,
+    # sampler settings
+    settings = list(
+      method = method,
+      num.iterations = num.iterations,
+      burnin = burnin,
+      thin = thin
+    ),
+    labels.endo = labels.endo,
+    labels.exo = labels.exo
   ))
 }
