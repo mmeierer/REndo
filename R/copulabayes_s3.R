@@ -1,3 +1,51 @@
+# Credible intervals: Quantiles
+# - by default for all coefs, incl sigma2 and rhos
+#
+#' @importFrom stats coef confint quantile
+#' @export
+confint.rendo.copula.bayes <- function(object, parm, level = 0.95, ...) {
+  chain.retained <- as.matrix(copulabayes_chain_retained_draws(
+    chain = object$chain,
+    burnin = object$settings$burnin,
+    thin = object$settings$thin
+  ))
+
+  # Min num draws: Same rules as for bootstrap
+  if (nrow(chain.retained) < 1 / (1 - level)) {
+    stop(
+      "Not enough draws (<1/(1-level)) were retained to derive the credible interval!",
+      call. = FALSE
+    )
+  }
+
+  # Param selection: Same behavior as stats:::confint.lm
+  names.coefs <- names(coef(object))
+  if (missing(parm)) {
+    parm <- names.coefs
+  } else if (is.numeric(parm)) {
+    parm <- names.coefs[parm]
+  }
+
+  req.a <- (1 - level) / 2
+  req.a <- c(req.a, 1 - req.a)
+  ci <- t(apply(
+    chain.retained[, parm, drop = FALSE],
+    MARGIN = 2,
+    FUN = quantile,
+    probs = req.a
+  ))
+
+  # from stats:::format.perc - cannot call with ::: as gives CRAN note
+  names.perc <- paste(
+    format(100 * req.a, trim = TRUE, scientific = FALSE, digits = 3),
+    "%"
+  )
+  dimnames(ci) <- list(parm, names.perc)
+
+  return(ci)
+}
+
+
 #' @importFrom coda as.mcmc effectiveSize geweke.diag
 #' @importFrom stats sd quantile
 #' @export
