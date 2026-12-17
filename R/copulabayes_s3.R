@@ -46,91 +46,115 @@ confint.rendo.copula.bayes <- function(object, parm, level = 0.95, ...) {
 }
 
 
-#' @importFrom coda as.mcmc effectiveSize geweke.diag
-#' @importFrom stats sd quantile
+#' @importFrom coda effectiveSize geweke.diag
+#' @importFrom stats coef confint nobs sd
 #' @export
 summary.rendo.copula.bayes <- function(object, ...) {
   #summary method: full posterior summaries and convergence diagnostics
 
-  #Structural parameters
-  mcmc.struct <- coda::as.mcmc(object$chain.struct)
-  ess.struct <- round(coda::effectiveSize(mcmc.struct)) #Effective sample size
-  gw.struct <- round(coda::geweke.diag(mcmc.struct)$z, 2) #Geweke convergence diagnostic
-  #Geweke: is a test for nonconvergence of a MCMC chain: diffenrece of means test that compares the mean
-  #of early in the chain to the mean late in the chain.
-
-  table.struct <- cbind(
-    Mean = round(object$post.mean, 4),
-    SD = round(object$post.sd, 4),
-    `2.5%` = round(object$post.lo, 4),
-    `97.5%` = round(object$post.hi, 4),
-    ESS = ess.struct,
-    `Geweke z` = gw.struct
+  chain.retained <- copulabayes_chain_retained_draws(
+    chain = object$chain,
+    burnin = object$settings$burnin,
+    thin = object$settings$thin
   )
 
-  #Endo-error copula correlations
-  rho.mean <- colMeans(object$chain.rho)
-  rho.sd <- apply(object$chain.rho, 2, sd)
-  rho.low <- apply(object$chain.rho, 2, quantile, probs = 0.025)
-  rho.high <- apply(object$chain.rho, 2, quantile, probs = 0.975)
+  # Summary table with 1 row per param
+  # - NA if they cannot be derived, eg because of too few draws
+  get_table <- function(names.params) {
+    chain.params <- chain.retained[, names.params, drop = FALSE]
 
-  mcmc.rho <- coda::as.mcmc(object$chain.rho)
-  ess.rho <- round(coda::effectiveSize(mcmc.rho))
-  gw.rho <- round(coda::geweke.diag(mcmc.rho)$z, 2)
+    ci <- tryCatch(
+      confint(object, parm = names.params, level = 0.95),
+      error = function(e) {
+        return(matrix(
+          NA_real_,
+          nrow = length(names.params),
+          ncol = 2,
+          dimnames = list(names.params, c("2.5 %", "97.5 %"))
+        ))
+      }
+    )
+    # Geweke: is a test for nonconvergence of a MCMC chain: diffenrece of means test that compares the mean
+    # of early in the chain to the mean late in the chain.
+    geweke.z <- tryCatch(
+      geweke.diag(chain.params)$z,
+      error = function(e) {
+        return(rep(NA_real_, length(names.params)))
+      }
+    )
 
-  table.rho <- cbind(
-    Mean = round(rho.mean, 4),
-    SD = round(rho.sd, 4),
-    `2.5%` = round(rho.low, 4),
-    `97.5%` = round(rho.high, 4),
-    ESS = ess.rho,
-    `Geweke z` = gw.rho
+    return(cbind(
+      Mean = coef(object)[names.params],
+      SD = apply(chain.params, MARGIN = 2, FUN = sd),
+      ci,
+      ESS = effectiveSize(chain.params),
+      `Geweke z` = geweke.z
+    ))
+  }
+
+  l.colnames <- copulabayes_chain_colnames(
+    names.endo = object$labels.endo,
+    names.exo = object$labels.exo
   )
 
-  output <- list(
-    call = object$call,
-    table.struct = table.struct,
-    table.rho = table.rho,
-    n.draws = object$n.draws,
-    n.iterations = object$n.iterations,
-    burnin = object$burnin,
-    thin = object$thin
-  )
-  class(output) <- "summary.rendo.copula.bayes"
-  output
+  return(structure(
+    list(
+      call = object$call,
+      labels.endo = object$labels.endo,
+      nobs = nobs(object),
+      settings = object$settings,
+      num.draws = nrow(chain.retained),
+      table.struct = get_table(c(object$names.main.coefs, l.colnames$sigma2)),
+      table.rho = get_table(l.colnames$rho)
+    ),
+    class = "summary.rendo.copula.bayes"
+  ))
 }
+
 
 #' @export
 print.summary.rendo.copula.bayes <- function(x, ...) {
+
+  print_table <- function(tab) {
+    digits <- c(4, 4, 4, 4, 0, 2) # Mean, SD, intervals (2 cols), ESS, Geweke z
+    for (i in seq_len(ncol(tab))) {
+      tab[, i] <- round(tab[, i], digits = digits[i])
+    }
+    print(tab, na.print = "-")
+  }
+
   cat("Bayesian Gaussian Copula Endogeneity Correction\n")
   cat(rep("-", 65), "\n", sep = "")
 
   cat("\nCall:\n")
   print(x$call)
 
+  cat("\nEndogenous regressor(s):", paste(x$labels.endo, collapse = ", "), "\n")
+  cat("Observations:", x$nobs, "\n")
+
+  if (x$settings$method == "RW") {
+    name.sampler <- "Adaptive random walk MH"
+  } else {
+    name.sampler <- "IWLS"
+  }
+  cat("\nMCMC settings:\n")
+  cat("  Sampler: ", name.sampler, "\n", sep = "")
+  # fmt: skip
   cat(
-    "\nMCMC settings:\n",
-    "  Iterations: ",
-    x$n.iterations,
-    "  |  Burn-in: ",
-    x$burnin,
-    "  |  Thinning: ",
-    x$thin,
-    "  |  Draws retained: ",
-    x$n.draws,
-    "\n",
+    "  Iterations: ", x$settings$num.iterations, "  |  Burn-in: ", x$settings$burnin,
+    "  |  Thinning: ", x$settings$thin, "  |  Draws retained: ", x$num.draws, "\n",
     sep = ""
   )
 
   # Structural parameters
   cat("\nStructural parameters:\n")
-  print(x$table.struct, quote = FALSE)
+  print_table(x$table.struct)
 
   #Endogeneity strength
   cat("\nEndogeneity strength (copula correlation with structural error):\n")
   cat("rho > 0: positive endogeneity bias; rho < 0: negative bias.\n")
   cat("if the 95% credible interval excludes 0, endogeneity is significant.\n\n")
-  print(x$table.rho, quote = FALSE)
+  print_table(x$table.rho)
 
   # Convergence guidance
   cat("\nConvergence guidance:\n")
