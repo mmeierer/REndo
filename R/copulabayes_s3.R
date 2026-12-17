@@ -183,6 +183,7 @@ print.summary.rendo.copula.bayes <- function(x, ...) {
 # plot method
 #' @export
 #' @importFrom coda as.mcmc
+#' @importFrom graphics mtext par
 plot.rendo.copula.bayes <- function(x, which = c("structural", "rho", "both"), ...) {
   which <- match.arg(which)
 
@@ -190,10 +191,12 @@ plot.rendo.copula.bayes <- function(x, which = c("structural", "rho", "both"), .
   on.exit(par(old.par), add = TRUE)
 
   clean.param.names <- function(nms) {
-    nms <- gsub("_endo$", " (endogenous)", nms)
-    nms <- gsub("_exo$",  " (exogenous)",  nms)
+    # No suffix for intercept and sigma2
+    suffix <- rep("", length(nms))
+    suffix[nms %in% x$labels.endo] <- " (endogenous)"
+    suffix[nms %in% x$labels.exo] <- " (exogenous)"
     nms <- gsub("^sigma2$", "sigma^2 (error variance)", nms)
-    return(nms)
+    return(paste0(nms, suffix))
   }
 
   clean.rho.names <- function(nms) {
@@ -203,25 +206,23 @@ plot.rendo.copula.bayes <- function(x, which = c("structural", "rho", "both"), .
   plot_mcmc_label <- function(chain.mat, display.names, section.label){
     n.params <- ncol(chain.mat)
 
-    info.line <- paste0("Sampler:", x$method, "| Draws retained:", x$n.draws,
-                        " | Burnin:", x$burnin, "| Thin:", x$thin)
+    info.line <- paste0("Sampler:", x$settings$method, "| Draws retained:", nrow(chain.mat),
+                        " | Burnin:", x$settings$burnin, "| Thin:", x$settings$thin)
 
     par(mfrow = c(n.params, 2),
         mar = c(4, 4, 3, 1),
         oma = c(0, 0, 3, 0))
 
-    mcmc.obj <- coda::as.mcmc(chain.mat)
-
     for (p in seq_len(n.params)){
       pname <- display.names[p]
 
       #left panel: the trace plot
-      coda::traceplot(mcmc.obj[, p],main  = paste0("Trace: ", pname),
-                      ylab  = pname, xlab  = "Retained draw", col   = "steelblue", ...)
+      coda::traceplot(chain.mat[, p],main  = paste0("Trace: ", pname),
+                      ylab  = pname, xlab  = "Iteration", col   = "steelblue", ...)
 
       #right panel: density plot
 
-      coda::densplot(mcmc.obj[, p], main  = paste0("Posterior: ", pname),
+      coda::densplot(chain.mat[, p], main  = paste0("Posterior: ", pname),
                      xlab  = pname,col   = "steelblue", ... )
 
       #title
@@ -230,14 +231,21 @@ plot.rendo.copula.bayes <- function(x, which = c("structural", "rho", "both"), .
     }
   }
 
+    chain.retained <- as.mcmc(x)
+    l.colnames <- copulabayes_chain_colnames(
+      names.endo = x$labels.endo,
+      names.exo = x$labels.exo
+    )
+
     if (which %in% c("structural", "both")) {
-      chain.plot  <- x$chain.struct
+      names.struct <- c(x$names.main.coefs, l.colnames$sigma2)
+      chain.plot  <- chain.retained[, names.struct, drop = FALSE]
       param.names <- clean.param.names(colnames(chain.plot))
       plot_mcmc_label(chain.plot, param.names, "Structural parameters")
     }
 
     if (which %in% c("rho", "both")) {
-      chain.rho.plot <- x$chain.rho
+      chain.rho.plot <- chain.retained[, l.colnames$rho, drop = FALSE]
       rho.names <- clean.rho.names(colnames(chain.rho.plot))
       plot_mcmc_label( chain.rho.plot, rho.names,
         paste0( "Endogeneity strength (rho)", "\nrho > 0: OLS overestimates  |  rho < 0: OLS underestimates",

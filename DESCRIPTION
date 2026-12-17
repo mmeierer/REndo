@@ -30,6 +30,7 @@ NeedsCompilation: yes
 Depends:
     R (>= 3.5)
 Imports:
+    graphics (>= 3.4),
     methods (>= 3.4),
     stats (>= 3.4),
     utils (>= 3.4),
