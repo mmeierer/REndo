@@ -1,14 +1,11 @@
 # Credible intervals: Quantiles
 # - by default for all coefs, incl sigma2 and rhos
 #
+#' @importFrom coda as.mcmc
 #' @importFrom stats coef confint quantile
 #' @export
 confint.rendo.copula.bayes <- function(object, parm, level = 0.95, ...) {
-  chain.retained <- as.matrix(copulabayes_chain_retained_draws(
-    chain = object$chain,
-    burnin = object$settings$burnin,
-    thin = object$settings$thin
-  ))
+  chain.retained <- as.matrix(as.mcmc(object))
 
   # Min num draws: Same rules as for bootstrap
   if (nrow(chain.retained) < 1 / (1 - level)) {
@@ -46,17 +43,34 @@ confint.rendo.copula.bayes <- function(object, parm, level = 0.95, ...) {
 }
 
 
-#' @importFrom coda effectiveSize geweke.diag
+# Re-export generic to call as.mcmc() without loading coda
+#' @importFrom coda as.mcmc
+#' @export
+coda::as.mcmc
+
+
+# Coda chain: Thinned & main params only (like coef)
+#' @importFrom coda as.mcmc
+#' @importFrom stats coef
+#' @export
+as.mcmc.rendo.copula.bayes <- function(x, ...) {
+  chain.retained <- copulabayes_chain_retained_draws(
+    chain = x$chain,
+    burnin = x$settings$burnin,
+    thin = x$settings$thin
+  )
+
+  return(chain.retained[, names(coef(x)), drop = FALSE])
+}
+
+
+#' @importFrom coda as.mcmc effectiveSize geweke.diag
 #' @importFrom stats coef confint nobs sd
 #' @export
 summary.rendo.copula.bayes <- function(object, ...) {
   #summary method: full posterior summaries and convergence diagnostics
 
-  chain.retained <- copulabayes_chain_retained_draws(
-    chain = object$chain,
-    burnin = object$settings$burnin,
-    thin = object$settings$thin
-  )
+  chain.retained <- as.mcmc(object)
 
   # Summary table with 1 row per param
   # - NA if they cannot be derived, eg because of too few draws
