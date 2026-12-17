@@ -3,6 +3,7 @@ new_rendo_copulabayes <- function(
   F.formula,
   mf,
   coefficients,
+  names.main.coefs,
   fitted.values,
   residuals,
   chain,
@@ -15,10 +16,10 @@ new_rendo_copulabayes <- function(
     call = call,
     F.formula = F.formula,
     mf = mf,
-    # structural model coefficients
+    # structural model coefficients, sigma2, and rhos
     coefficients = coefficients,
-    # What to show in the coef table: All coefs
-    names.main.coefs = names(coefficients),
+    # What to show in the coef table: Only structural coefs
+    names.main.coefs = names.main.coefs,
     fitted.values = fitted.values,
     residuals = residuals,
 

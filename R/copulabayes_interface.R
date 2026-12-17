@@ -332,22 +332,28 @@ copulaBayes <- function(
   # hence first obs = iteration number 0
   chain.full <- coda::mcmc(chain.full, start = 0)
 
-  # Coefs: Posterior means of the structural model
+  # Coefs: Posterior means
   chain.retained <- copulabayes_chain_retained_draws(
     chain = chain.full,
     burnin = burnin,
     thin = thin
   )
+  l.colnames <- copulabayes_chain_colnames(
+    names.endo = colnames(z),
+    names.exo = colnames(x)
+  )
+  # main: Coefs of the structural model
   # labels.main: Same order as in formula
-  names.coefs <- c("(Intercept)", labels.main)
+  names.main.coefs <- c(l.colnames$intercept, labels.main)
+  names.coefs <- c(names.main.coefs, l.colnames$sigma2, l.colnames$rho)
   coefficients <- colMeans(chain.retained[, names.coefs, drop = FALSE])
 
   # Fitted vals and residuals of structural model
   # cannot use model.matrix(): Sampler always assumes intercept, but formula might not
   # have one.
-  # use names.coef to bring X to same order as coefs
-  X <- cbind("(Intercept)" = 1, z, x)[, names.coefs, drop = FALSE]
-  fitted.values <- drop(X %*% coefficients)
+  # use names.main.coefs to select and bring X to same order as coefs
+  X <- cbind("(Intercept)" = 1, z, x)[, names.main.coefs, drop = FALSE]
+  fitted.values <- drop(X %*% coefficients[names.main.coefs])
   residuals <- y - fitted.values
 
   return(new_rendo_copulabayes(
@@ -355,6 +361,7 @@ copulaBayes <- function(
     F.formula = F.formula,
     mf = l.parts$mf,
     coefficients = coefficients,
+    names.main.coefs = names.main.coefs,
     fitted.values = fitted.values,
     residuals = residuals,
     chain = chain.full,
