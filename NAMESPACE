@@ -167,7 +167,6 @@ importFrom(utils,
   getS3method,
   modifyList,
   setTxtProgressBar,
-  tail,
   txtProgressBar
 )
 useDynLib(REndo, .registration=TRUE)

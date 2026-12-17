@@ -52,29 +52,6 @@ copulabayes_mcmc_iwls <- function(y,z,x,num.iterations,verbose){
   }
 
   # chain storage (same as RW)
-
-  n.copula.cor <- copula.dim * (copula.dim - 1L) / 2L
-  col.intercept <- 1L
-  col.coef.endo <- 1L + seq_len(K)
-
-  if (L > 0L){
-    col.coef.exo <- 1L + K + seq_len(L)
-  } else {
-    col.coef.exo <- integer(0L)
-  }
-
-  col.error.var <- 1L + K + L + 1L
-  col.copula.cor <- col.error.var + seq_len(n.copula.cor)
-  col.var.alpha <- tail(col.copula.cor, 1L) + 1L
-  col.var.delta <- col.var.alpha + seq_len(K)
-
-
-  if (L > 0L){
-    col.var.beta <- col.var.alpha + K + seq_len(L)
-  } else{
-    col.var.beta <- integer(0L)
-  }
-
   l.colnames <- copulabayes_chain_colnames(
     names.endo = colnames(z),
     names.exo = colnames(x)
@@ -83,6 +60,36 @@ copulabayes_mcmc_iwls <- function(y,z,x,num.iterations,verbose){
     l.colnames = l.colnames,
     num.iterations = num.iterations
   )
+
+  # Read parameter positions ----------------------------------------------------
+  # Get parameter col positions in the chain by name
+  col.intercept <- match(l.colnames$intercept, colnames(chain))
+  col.coef.endo <- match(l.colnames$endo, colnames(chain))
+
+  if (L > 0L){
+    col.coef.exo <- match(l.colnames$exo, colnames(chain))
+  } else {
+    col.coef.exo <- integer(0L)
+  }
+
+  col.error.var <- match(l.colnames$sigma2, colnames(chain))
+
+  # All correlations are accessed together as the upper tri in the correlation matrix
+  col.copula.cor <- match(
+    c(l.colnames$cor, l.colnames$rho, l.colnames$cor.exo.error),
+    colnames(chain)
+  )
+
+  col.var.alpha <- match(l.colnames$priorvar.intercept, colnames(chain))
+  col.var.delta <- match(l.colnames$priorvar.endo, colnames(chain))
+
+
+  if (L > 0L){
+    col.var.beta <- match(l.colnames$priorvar.exo, colnames(chain))
+  } else{
+    col.var.beta <- integer(0L)
+  }
+
   chain[1L, col.intercept] <- intercept.cur
   chain[1L, col.coef.endo] <- coef.endo.cur
 

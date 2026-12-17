@@ -14,7 +14,6 @@
 # X has now been kept as a N x L matrix (when L =0, it has 0 columns, i.e., X %*% beta = 0 )
 #
 #
-#' @importFrom utils tail
 #' @importFrom stats lm residuals var runif rnorm rgamma
 #' @importFrom mvtnorm rmvnorm
 #' @importFrom MCMCpack riwish rdirichlet
@@ -74,32 +73,6 @@ copulabayes_mcmc_rw <- function(y, z, x, num.iterations, verbose) {
 
   # Chain storage: one row per iteration.
   # Column layout (fixed throughout)
-  n.copula.cor <- copula.dim * (copula.dim - 1L) / 2L
-
-  col.intercept <- 1L #intercept alpha
-  col.coef.endo <- 1L + seq_len(K) #delta_1,...,delta_K (endo coefficients)
-
-  if (L > 0) {
-    col.coef.exo <- 1L + K + seq_len(L)
-  } else {
-    col.coef.exo <- integer(0L) # exo coefficients beta_1,...,beta_L. Empty if L=0
-  }
-
-  col.error.var <- 1L + K + L + 1L #error variance sigma^2
-
-  col.copula.cor <- col.error.var + seq_len(n.copula.cor) #upper triangle of Phi
-
-  col.var.alpha <- tail(col.copula.cor, 1L) + 1L #'horseshoe' hyperprior variances for alpha
-
-  col.var.delta <- col.var.alpha + seq_len(K) #'horseshoe' hyperprior variances for delta_1,..., delta_K
-
-  col.var.beta <- if (L > 0L) {
-    # 'horseshoe' hyperprior variances for  beta_1,..,beta_L
-    col.var.alpha + K + seq_len(L)
-  } else {
-    integer(0L)
-  }
-
   l.colnames <- copulabayes_chain_colnames(
     names.endo = colnames(z),
     names.exo = colnames(x)
@@ -108,6 +81,39 @@ copulabayes_mcmc_rw <- function(y, z, x, num.iterations, verbose) {
     l.colnames = l.colnames,
     num.iterations = num.iterations
   )
+
+  # Read parameter positions ----------------------------------------------------
+  # Get parameter col positions in the chain by name
+  col.intercept <- match(l.colnames$intercept, colnames(chain)) #intercept alpha
+  # delta_1,...,delta_K (endo coefficients)
+  col.coef.endo <- match(l.colnames$endo, colnames(chain))
+
+  if (L > 0) {
+    col.coef.exo <- match(l.colnames$exo, colnames(chain))
+  } else {
+    col.coef.exo <- integer(0L) # exo coefficients beta_1,...,beta_L. Empty if L=0
+  }
+
+  col.error.var <- match(l.colnames$sigma2, colnames(chain)) #error variance sigma^2
+
+  # All correlations are accessed together as the upper tri in the correlation matrix
+  col.copula.cor <- match(
+    c(l.colnames$cor, l.colnames$rho, l.colnames$cor.exo.error),
+    colnames(chain)
+  )
+
+  # 'horseshoe' hyperprior variances for alpha
+  col.var.alpha <- match(l.colnames$priorvar.intercept, colnames(chain))
+
+  # 'horseshoe' hyperprior variances for delta_1,..., delta_K
+  col.var.delta <- match(l.colnames$priorvar.endo, colnames(chain))
+
+  col.var.beta <- if (L > 0L) {
+    # 'horseshoe' hyperprior variances for  beta_1,..,beta_L
+    match(l.colnames$priorvar.exo, colnames(chain))
+  } else {
+    integer(0L)
+  }
 
   #Input first row with the starting values
   chain[1L, col.intercept] <- intercept.cur
