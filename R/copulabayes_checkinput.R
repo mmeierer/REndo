@@ -29,7 +29,13 @@ checkinput_copulabayes_numiterations_burnin_thin <- function(
     return("Parameter 'burnin' must be smaller than 'num.iterations'.")
   }
 
-  num.remaining <- floor((num.iterations - burnin) / thin)
+  # Count draws with same method as for real chain
+  chain.dummy <- coda::mcmc(seq(from = 0, to = num.iterations), start = 0)
+  num.remaining <- coda::niter(copulabayes_chain_retained_draws(
+    chain = chain.dummy,
+    burnin = burnin,
+    thin = thin
+  ))
 
   # Need at least 2 observations for operations like sd()
   if (num.remaining < 2) {

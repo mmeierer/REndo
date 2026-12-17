@@ -83,7 +83,7 @@ copulabayes_chain_build_matrix <- function(l.colnames, num.iterations) {
 
 
 # Draws that are left after burn-in and thinning
-# - Use conda::window(): dont use custom math
+# - Use coda::window(): dont use custom math
 # - chain: Full coda chain, starting values as iter 0
 # - burnin: Drop the starting values and iterations 1 up to `burnin`
 # - thin: Of the remaining iters, keep the first and then every n-th
