@@ -95,10 +95,6 @@ importFrom(data.table,
   as.data.table,
   setkeyv
 )
-importFrom(graphics,
-  mtext,
-  par
-)
 importFrom(ks,kcde)
 importFrom(lme4,
   VarCorr,

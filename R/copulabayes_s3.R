@@ -128,7 +128,6 @@ summary.rendo.copula.bayes <- function(object, ...) {
 
 #' @export
 print.summary.rendo.copula.bayes <- function(x, ...) {
-
   print_table <- function(tab) {
     digits <- c(4, 4, 4, 4, 0, 2) # Mean, SD, intervals (2 cols), ESS, Geweke z
     for (i in seq_len(ncol(tab))) {
@@ -180,79 +179,40 @@ print.summary.rendo.copula.bayes <- function(x, ...) {
   invisible(x)
 }
 
-# plot method
-#' @export
+# Trace and density plot of the retained draws, 1 row per param
+# - Forward to coda::plot(), incl `...` which is passed on
+# - Parameter selection: parm (exact) + regex.parm (regex of params)
+#   - Both: set union (combination of selection by both)
+#   - None given: All params in coef()
+#
 #' @importFrom coda as.mcmc
-#' @importFrom graphics mtext par
-plot.rendo.copula.bayes <- function(x, which = c("structural", "rho", "both"), ...) {
-  which <- match.arg(which)
+#' @export
+plot.rendo.copula.bayes <- function(x, parm = NULL, regex.parm = NULL, ...) {
+  chain.retained <- as.mcmc(x)
+  names.params <- colnames(chain.retained)
 
-  old.par <- par(no.readonly = TRUE)
-  on.exit(par(old.par), add = TRUE)
+  # For each regex: Match names. list(c("rho_z1", "rho_z2"))
+  l.matched <- lapply(regex.parm, grep, x = names.params, value = TRUE)
 
-  clean.param.names <- function(nms) {
-    # No suffix for intercept and sigma2
-    suffix <- rep("", length(nms))
-    suffix[nms %in% x$labels.endo] <- " (endogenous)"
-    suffix[nms %in% x$labels.exo] <- " (exogenous)"
-    nms <- gsub("^sigma2$", "sigma^2 (error variance)", nms)
-    return(paste0(nms, suffix))
-  }
-
-  clean.rho.names <- function(nms) {
-    gsub("^rho_", "rho: endogeneity of ", nms)
-  }
-
-  plot_mcmc_label <- function(chain.mat, display.names, section.label){
-    n.params <- ncol(chain.mat)
-
-    info.line <- paste0("Sampler:", x$settings$method, "| Draws retained:", nrow(chain.mat),
-                        " | Burnin:", x$settings$burnin, "| Thin:", x$settings$thin)
-
-    par(mfrow = c(n.params, 2),
-        mar = c(4, 4, 3, 1),
-        oma = c(0, 0, 3, 0))
-
-    for (p in seq_len(n.params)){
-      pname <- display.names[p]
-
-      #left panel: the trace plot
-      coda::traceplot(chain.mat[, p],main  = paste0("Trace: ", pname),
-                      ylab  = pname, xlab  = "Iteration", col   = "steelblue", ...)
-
-      #right panel: density plot
-
-      coda::densplot(chain.mat[, p], main  = paste0("Posterior: ", pname),
-                     xlab  = pname,col   = "steelblue", ... )
-
-      #title
-      mtext( text  = paste0(section.label, "\n", info.line), outer = TRUE,
-             cex   = 0.85, font  = 2, line  = 1)
-    }
-  }
-
-    chain.retained <- as.mcmc(x)
-    l.colnames <- copulabayes_chain_colnames(
-      names.endo = x$labels.endo,
-      names.exo = x$labels.exo
+  # Every name and every regex has to exist/match a param
+  not.found <- c(setdiff(parm, names.params), regex.parm[lengths(l.matched) == 0])
+  if (length(not.found) > 0) {
+    # fmt: skip
+    stop(
+      "No parameter found for: ", toString(not.found), ". Available: ", toString(names.params), ".",
+      call. = FALSE
     )
+  }
 
-    if (which %in% c("structural", "both")) {
-      names.struct <- c(x$names.main.coefs, l.colnames$sigma2)
-      chain.plot  <- chain.retained[, names.struct, drop = FALSE]
-      param.names <- clean.param.names(colnames(chain.plot))
-      plot_mcmc_label(chain.plot, param.names, "Structural parameters")
-    }
+  names.selected <- c(parm, unlist(l.matched))
+  # if none are selected, select all
+  if (length(names.selected) == 0) {
+    names.selected <- names.params
+  }
 
-    if (which %in% c("rho", "both")) {
-      chain.rho.plot <- chain.retained[, l.colnames$rho, drop = FALSE]
-      rho.names <- clean.rho.names(colnames(chain.rho.plot))
-      plot_mcmc_label( chain.rho.plot, rho.names,
-        paste0( "Endogeneity strength (rho)", "\nrho > 0: OLS overestimates  |  rho < 0: OLS underestimates",
-          "\nCredible interval excluding 0 confirms endogeneity"
-        )
-      )
-    }
+  # %in%: Every param only once and in the order of coef()
+  plot(chain.retained[, names.params %in% names.selected, drop = FALSE], ...)
 
-  invisible(x)
+  # return object: Allows chaining + coda returns NULL (and no plot object)
+  return(invisible(x))
 }
