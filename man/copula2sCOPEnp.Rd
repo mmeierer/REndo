@@ -207,8 +207,8 @@ near-multicollinearity between the copula correction term and the original regre
 which may suggest a potential identification issue (Hu et al. 2025, section 3.5).
 }
 \examples{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 
-\dontrun{
 # # Set a random number seed because NP procedure is random
 set.seed(42)
 
@@ -337,9 +337,7 @@ res.final <- copula2sCOPEnp(
 )
 
 #--------------------------------------------------------------
-
-}
-
+\dontshow{\}) # examplesIf}
 }
 \references{
 Hu, X., Qian, Y., and Xie, H. (2025). Correcting endogeneity via

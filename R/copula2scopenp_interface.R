@@ -179,11 +179,9 @@
 #' \link[REndo:dataCop2sCOPEnpMulti]{dataCop2sCOPEnpMulti}} for detailed
 #' information about the simulated datasets
 #'
-#' @examples
+#' @examplesIf interactive()
 #'
-#' \dontrun{
 #' # # Set a random number seed because NP procedure is random
-#' # set.seed(42)
 #' set.seed(42)
 #'
 #' #--------------------------------------------------------------
@@ -311,8 +309,6 @@
 #' )
 #'
 #' #--------------------------------------------------------------
-#'
-#' }
 #'
 #' @md
 #' @export
