@@ -207,10 +207,10 @@ near-multicollinearity between the copula correction term and the original regre
 which may suggest a potential identification issue (Hu et al. 2025, section 3.5).
 }
 \examples{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 
-\dontrun{
 # # Set a random number seed because NP procedure is random
-# set.seed(42)
+set.seed(42)
 
 #--------------------------------------------------------------
 # Example 1: Continuous endogenous regressor
@@ -337,15 +337,13 @@ res.final <- copula2sCOPEnp(
 )
 
 #--------------------------------------------------------------
-
-}
-
+\dontshow{\}) # examplesIf}
 }
 \references{
 Hu, X., Qian, Y., and Xie, H. (2025). Correcting endogeneity via
 instrument-free two-stage nonparametric copula control functions.
 NBER Working Paper No. 33607.
-\url{http://www.nber.org/papers/w33607}
+\url{https://www.nber.org/papers/w33607}
 
 Park, S. and Gupta, S., (2012), "Handling Endogenous Regressors by
   Joint Estimation Using Copulas",

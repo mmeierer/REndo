@@ -1,7 +1,7 @@
 #' @details
 #' \subsection{CDF Methods}{
 #' \describe{
-#' \item{cdf="adj.ecdf"}{Adjusted empirical CDF with midrank correction (Liengaard et al., 2024).
+#' \item{cdf="adj.ecdf"}{Adjusted empirical CDF with midrank correction (Liengaard et al., 2025).
 #'    \deqn{\hat{F}(x_i) = \frac{1}{2n} + \frac{n-1}{n^2} \sum_{i=1}^{n} \mathbf{1}(P_i \leq x)}
 #'    where n is the sample size, \eqn{P_i} is the endogenous regressor for
 #'    observation i = 1,..,n and \eqn{\mathbf{1} (.)} is the indicator function.
