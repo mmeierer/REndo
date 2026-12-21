@@ -184,6 +184,7 @@
 #' \dontrun{
 #' # # Set a random number seed because NP procedure is random
 #' # set.seed(42)
+#' set.seed(42)
 #'
 #' #--------------------------------------------------------------
 #' # Example 1: Continuous endogenous regressor

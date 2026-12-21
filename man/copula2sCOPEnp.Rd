@@ -210,7 +210,7 @@ which may suggest a potential identification issue (Hu et al. 2025, section 3.5)
 
 \dontrun{
 # # Set a random number seed because NP procedure is random
-# set.seed(42)
+set.seed(42)
 
 #--------------------------------------------------------------
 # Example 1: Continuous endogenous regressor
