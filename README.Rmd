@@ -118,13 +118,15 @@ Haschka's (2025) IMA corrects endogeneity with Gaussian copulas. Unlike the copu
 
 It requires continuous endogenous regressors (at least one non-normal), at least one exogenous regressor and a normally distributed error. Exogenous regressors must be numeric but need not be continuous, e.g. binary. Standard errors are bootstrapped.
 
-### **Two-Stage Copula Endogeneity Correction**
+### **Two-Stage Copula Endogeneity Correction (2sCOPE)**
 
 ```
 copula2sCOPE(y ~ X + P | P, data, cdf, num.boots)
 ```
 
-Here **y** is the response variable, **X + P**  represents the model to be estimated; the second part lists the endogenous regressors. The second argument is the name of the dataset. **num.boots** sets the number of bootstrap replications used to compute standard errors (default 1000). The argument **cdf** specifies the estimator used to transform regressors to normal scores (options are **"ecdf"**, **"adj.ecdf"**, **"resc.ecdf"**, and **"kde"**) and is applied to all regressors. For each endogenous normal score, a regression on the exogenous normal scores is estimated with an intercept, and the residuals is the correction terms in an augmented OLS. When no exogenous regressors are present the method reduces to Park and Gupta (2012). This method can be used for multiple endogenous regressors. 
+Yang et al.'s (2025) 2sCOPE generalises the copula correction of Park and Gupta (2012). It allows the endogenous regressors **P** to be correlated with the exogenous regressors **X**. If at least one exogenous regressor is non-normal, **P** may even be normally distributed.
+
+It requires continuous endogenous regressors. Exogenous regressors can be of any type. Without any, the method is equivalent to Park and Gupta (2012) and **P** must be non-normal.
 
 ### **Two-Stage Nonparametric Copula Endogeneity Correction**
 
