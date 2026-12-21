@@ -21,7 +21,7 @@ copula2sCOPE(
   marginal distribution functions of the endogenous regressors.
   See details section.
 \describe{
-   \item{\code{"adj.ecdf"}}{Adjusted empirical CDF with midrank correction (Liengaard et al., 2024)}
+   \item{\code{"adj.ecdf"}}{Adjusted empirical CDF with midrank correction (Liengaard et al., 2025)}
    \item{\code{"resc.ecdf"}}{Rescaled empirical CDF=rank(x)/(n+1). }
    \item{\code{"ecdf"}}{Empirical CDF with boundary replacement (Becker et al., 2022).}
    \item{\code{"kde"}}{Integral of a density estimator via \code{ks::kcde} used in (Park and Gupta, 2012).}
@@ -108,7 +108,7 @@ error term.
 
 \subsection{CDF Methods}{
 \describe{
-\item{cdf="adj.ecdf"}{Adjusted empirical CDF with midrank correction (Liengaard et al., 2024).
+\item{cdf="adj.ecdf"}{Adjusted empirical CDF with midrank correction (Liengaard et al., 2025).
    \deqn{\hat{F}(x_i) = \frac{1}{2n} + \frac{n-1}{n^2} \sum_{i=1}^{n} \mathbf{1}(P_i \leq x)}
    where n is the sample size, \eqn{P_i} is the endogenous regressor for
    observation i = 1,..,n and \eqn{\mathbf{1} (.)} is the indicator function.
