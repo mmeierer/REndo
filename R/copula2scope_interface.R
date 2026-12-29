@@ -1,7 +1,7 @@
 #' Two-Stage Copula Generated Regressor Approach (2sCOPE)
 #'
 #' @description
-#' Fitting the two-stage copula generator regressor approach (2sCOPE) estimator of
+#' Fitting the two-stage copula generated regressor approach (2sCOPE) estimator of
 #' Yang et al. (2025) to address endogeneity without any external instruments. This method
 #' generalises the Park and Gupta (2012) copula correction method to allow for correlation
 #' between endogenous and exogenous regressors, while also relaxing the required assumption that
