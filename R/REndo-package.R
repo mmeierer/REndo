@@ -1,17 +1,19 @@
 #' @title Fitting Linear Models with Endogenous Regressors using Latent Instrumental Variables
 #' @description
-#' Fits linear models with endogenous regressor using latent instrumental variable approaches.
+#' Fits linear models with endogenous regressors using latent instrumental variable approaches.
 #'
 #' The methods included in the package are
 #' Ebbes et al.'s (2005) <doi:10.1007/s11129-005-1177-6> latent instrumental variables approach,
-#' Lewbel's (1997) <doi:10.2307/2171884> higher moments approach as well as
-#' Lewbel's (2012) <doi:10.1080/07350015.2012.643126> heteroskedasticity approach, Park and Gupta's (2012) <doi:10.1287/mksc.1120.0718> joint estimation method
-#' that uses Gaussian copula, Haschka's (2025) <doi:10.1093/imaman/dpae018> copula-based instrumental variable model,
+#' Lewbel's (1997) <doi:10.2307/2171884> higher moments approach as well as Lewbel's (2012) <doi:10.1080/07350015.2012.643126> heteroskedasticity approach,
+#' Park and Gupta's (2012) <doi:10.1287/mksc.1120.0718> joint estimation method that uses Gaussian copula,
+#' Haschka's (2025) <doi:10.1093/imaman/dpae018> copula-based instrumental variable model,
 #' Yang et al.'s (2025) <doi:10.1177/00222437241296453> two-stage copula endogeneity correction,
-#' Hu et al.'s (2025) <https://www.nber.org/papers/w33607> two-stage nonparametric copula endogeneity correction,
-#' Breitung et al.'s (2024) <doi:10.1093/ectj/utae002> copula-based endogeneity correction with asymptotic properties,
-#' and Kim and Frees's (2007) <doi:10.1007/s11336-007-9008-1> multilevel generalized
-#' method of moment approach that deals with endogeneity in a multilevel setting.
+#' Hu et al.'s (2025) (NBER Working Paper No. 33607) <https://www.nber.org/papers/w33607> two-stage nonparametric copula control function approach that supports both continuous and
+#' discrete endogenous regressors without assuming a Gaussian copula structure,
+#' Breitung et al.'s (2024) <doi:10.1093/ectj/utae002> nonparametric control function approach which does not
+#' require a Gaussian copula assumption,
+#' and Kim and Frees's (2007) <doi:10.1007/s11336-007-9008-1> multilevel generalized method
+#' of moment approach that deals with endogeneity in a multilevel setting.
 #' These are statistical techniques to address the endogeneity problem where no external instrumental variables are needed.
 #'
 #' The main functions to estimate models are:
