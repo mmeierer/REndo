@@ -18,13 +18,13 @@ copulaIMA(
 \item{data}{A data.frame containing the data of all parts specified in the formula parameter. Endogenous and exogenous regressors must be \code{numeric}.}
 
 \item{cdf}{Character string specifying the method used to estimate the
-  marginal distribution functions of the endogenous regressors.
+  marginal distribution functions of the relevant variables.
   See details section.
 \describe{
-   \item{\code{"adj.ecdf"}}{Adjusted empirical CDF with midrank correction (Liengaard et al., 2024)}
+   \item{\code{"adj.ecdf"}}{Adjusted empirical CDF with midrank correction (Liengaard et al., 2025)}
    \item{\code{"resc.ecdf"}}{Rescaled empirical CDF=rank(x)/(n+1). }
    \item{\code{"ecdf"}}{Empirical CDF with boundary replacement (Becker et al., 2022).}
-   \item{\code{"kde"}}{Integral of a density estimator via \code{ks::kcde} used in (Park and Gupta, 2012).}
+   \item{\code{"kde"}}{Integral of a density estimator via \code{ks::kcde} used in Park and Gupta (2012).}
   }}
 
 \item{num.boots}{Positive integer giving the number of bootstrap replications
@@ -70,8 +70,8 @@ variables through a first-stage auxiliary regression, in a similar way to
 instrumental variable identification.
 
 The IMA method requires a normally distributed structural error. At least one endogenous
-regressor \eqn{P_{i,k}} is continuously and nonnormally distributed. It does not
-require that the exogenous regressors \eqn{X_i} be independent of the endogenous
+regressor \eqn{P_{i,k}} must be continuously and non-normally distributed. The method
+does not require the exogenous regressors \eqn{X_i} to be independent of the endogenous
 regressors \eqn{P_{i,k}} or to satisfy any distributional requirement, i.e., \eqn{X_i}
 may be binary or non-continuously distributed. This method supports only continuous
 endogenous regressors. At least one exogenous regressor is required. Without
@@ -112,17 +112,17 @@ identification.
         \hat{\varepsilon}_{K}} as additional regressors and estimate by OLS.
 }
 
-Haschka (2025) reported that simulation results showed that copula-based IMA
+Haschka (2025) reported simulation results showing that the copula-based IMA
 estimator may exhibit a slightly larger bias than alternative two-stage
 approaches when the sample size is very small (e.g., n = 100) and with intercept.
-However, the bias decreases rapidly as sample size increases and become
+However, the bias decreases rapidly as sample size increases and becomes
 negligible for moderate sample sizes (around n >= 600). The estimator appears
 asymptotically unbiased.
 }
 
 \subsection{CDF Methods}{
 \describe{
-\item{cdf="adj.ecdf"}{Adjusted empirical CDF with midrank correction (Liengaard et al., 2024).
+\item{cdf="adj.ecdf"}{Adjusted empirical CDF with midrank correction (Liengaard et al., 2025).
    \deqn{\hat{F}(x_i) = \frac{1}{2n} + \frac{n-1}{n^2} \sum_{i=1}^{n} \mathbf{1}(P_i \leq x)}
    where n is the sample size, \eqn{P_i} is the endogenous regressor for
    observation i = 1,..,n and \eqn{\mathbf{1} (.)} is the indicator function.
@@ -131,9 +131,9 @@ asymptotically unbiased.
    Keeps values strictly inside \eqn{(0,1)} but retains the ECDF's desirable large sample properties.
    }
 
-\item{cdf="resc.ecdf"}{Rescaled empirical cdf \deqn{\hat{F}(x_i) = \frac{\text{rank}(x_i)}{n + 1}}.
+\item{cdf="resc.ecdf"}{Rescaled empirical CDF \deqn{\hat{F}(x_i) = \frac{\text{rank}(x_i)}{n + 1}}
    Keeps values strictly inside \eqn{(0,1)} without an arbitrary boundary constant.
-   Compared to "ecdf", the maximum value is  \eqn{\Phi^{-1}(n/(n+1))},
+   Compared to "ecdf", the maximum value is \eqn{\Phi^{-1}(n/(n+1))},
    which is considerably smaller in small samples (e.g., \eqn{\pm 2.8} for \eqn{n=400}).
    
    }
@@ -143,7 +143,7 @@ asymptotically unbiased.
    \eqn{\Phi^{-1}(0) = -\infty} and \eqn{\Phi^{-1}(1) = +\infty}.
    }
 
-\item{cdf="kde"}{Integral of a density estimator via \code{ks::kcde} used in (Park and Gupta, 2012).}
+\item{cdf="kde"}{Integral of a density estimator via \code{ks::kcde} used in Park and Gupta (2012).}
 
 }
 
@@ -163,7 +163,7 @@ The second part identifies the continuous endogenous regressors:
 
 In typical applied settings the model includes an intercept. The
 no-intercept specification (\code{-1}) is primarily used in simulation
-studies following the design of (Haschka (2025) Section 4.1)
+studies following the design of Haschka (2025, Section 4.1)
 and is unlikely to be appropriate for real datasets.
 
 The formula may not contain interaction terms (e.g. \code{X:P} or \code{X*P})
@@ -235,7 +235,7 @@ summary(res3)
 \references{
 Haschka, R. E. (2025). Robustness of copula-correction models in causal
   analysis: Exploiting between-regressor correlation.
-  IMA Journal of Management Mathematics, 36, 161-180. \doi{10.1093/imaman/dpae018}
+  \emph{IMA Journal of Management Mathematics}, 36, 161-180. \doi{10.1093/imaman/dpae018}
 
 Becker, JM., Proksch, D., & Ringle, C.M. Revisiting Gaussian
 copulas to handle endogenous regressors. \emph{Journal of the Academy of
@@ -250,16 +250,16 @@ means of an adjusted estimator for the Gaussian copula approach.
 
 Park, S. and Gupta, S., (2012), "Handling Endogenous Regressors by
 Joint Estimation Using Copulas",
-Marketing Science, 31(4), 567-86. \doi{10.1287/mksc.1120.0718}
+\emph{Marketing Science}, 31(4), 567-86. \doi{10.1287/mksc.1120.0718}
 
 Qian, Y., Koschmann, A., and Xie, H. (2024). A practical guide to
 endogeneity correction using copulas. NBER Working Paper No. w32231.
 \doi{10.2139/ssrn.4754776}
 }
 \seealso{
-[`vcov()`][vcov.rendo.boots()] for how the variance-covariance matrix is derived
+\code{\link[REndo:vcov.rendo.boots]{vcov}} for how the variance-covariance matrix is derived
 
-[`confint()`][confint.rendo.boots()] for how confidence intervals are derived
+\code{\link[REndo:confint.rendo.boots]{confint}} for how confidence intervals are derived
 
 \code{\link[REndo:dataCopIMABinExo]{dataCopIMABinExo},
 \link[REndo:dataCopIMAContExo]{dataCopIMAContExo},

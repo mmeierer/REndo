@@ -88,7 +88,7 @@ checkinput_copula2scopenp_bws <- function(bws, labels.endo, labels.exo) {
     }
   }
 
-  # TODO: check that fit with xday/ydat and not formula interface?
+  # No check whether bws was fit with formula interface: see comment in fit
 
   if (length(err.msg) > 0) {
     return(err.msg)

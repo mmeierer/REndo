@@ -30,7 +30,7 @@ The true parameter values are given as \code{alpha = 1} for \code{P} and
 \references{
 Haschka, R. E. (2025). Robustness of copula-correction models in causal
   analysis: Exploiting between-regressor correlation.
-  IMA Journal of Management Mathematics, 36, 161-180. \doi{10.1093/imaman/dpae018}
+  \emph{IMA Journal of Management Mathematics}, 36, 161-180. \doi{10.1093/imaman/dpae018}
 }
 \author{
 Kimberly-Anne Lew Chuk Wai \email{kimberlylew12@gmail.com}

@@ -1,4 +1,4 @@
-#' Copula-based Endogeneity Correction with Asymptotic properties (BMW)
+#' Copula-based Endogeneity Correction with Asymptotic Properties (BMW)
 #'
 #' @description
 #' Fits a linear model with continuous endogenous regressors by using the nonparametric
@@ -25,7 +25,7 @@
 #'
 #' where \eqn{i=1, \ldots, n} is the number of observations,
 #' \eqn{Y_i} is the dependent variable,
-#' \eqn{P_{i,k}} are the continuous endogenous regressors correlated with \eqn{\varepsilon_i}
+#' \eqn{P_{i,k}} are the continuous endogenous regressors correlated with \eqn{\varepsilon_i},
 #' \eqn{X_i} is a vector of exogenous regressors uncorrelated with \eqn{\varepsilon_i} and
 #' \eqn{\mu, \alpha_k, \beta} are the structural model parameters.
 #' The endogenous variables and the error can be decomposed as:
@@ -76,7 +76,7 @@
 #' @details
 #' ## Parameter \code{formula}
 #' The \code{formula} argument follows a two part notation separated by \code{|}.
-#' The first part specifies the structural model (e.g \code{y ~ X + P}).
+#' The first part specifies the structural model (e.g. \code{y ~ X + P}).
 #' The second part identifies the continuous endogenous regressors:
 #'
 #' \preformatted{y ~ X + P | P                       # endogenous P}
@@ -102,10 +102,10 @@
 #' #------------------------------------------------------------------------
 #' # Example 1: Single endogenous regressor, correlated with
 #' # exogenous regressor (Breitung, Meyer, Wied 2024, Section 4,
-#' # Inspired by DGP1 with delta = 1 (correlation between x and P), rho = 0.9 (endogeneity),
-#' # x ~ Gamma(1,1), e ~ lognormal(0,1) first stage error)
+#' # Inspired by DGP1 with delta = 1 (correlation between X and P), rho = 0.9 (endogeneity),
+#' # X ~ Gamma(1,1), e ~ lognormal(0,1) first stage error)
 #' # n = 1000
-#' # True Parameters: mu = 1 (intercept), beta = -1 (X), alpha = 1 (P).
+#' # True parameters: mu = 1 (intercept), beta = -1 (X), alpha = 1 (P).
 #' #------------------------------------------------------------------------
 #' data("dataCopBMW")
 #' res_bmw <- copulaBMW(
