@@ -124,8 +124,9 @@ error term.
    
    }
 
-\item{cdf="ecdf"}{Standard empirical CDF with \eqn{10^{-7}} boundary replacement,
-   giving \eqn{\Phi^{-1}(10^{-7}) = \pm 5.2} for the boundary observations.
+\item{cdf="ecdf"}{Standard empirical CDF with boundary replacement: Values of
+   0 and 1 are replaced by \eqn{10^{-7}} and \eqn{1 - 10^{-7}} to avoid
+   \eqn{\Phi^{-1}(0) = -\infty} and \eqn{\Phi^{-1}(1) = +\infty}.
    }
 
 \item{cdf="kde"}{Integral of a density estimator via \code{ks::kcde} used in (Park and Gupta, 2012).}
