@@ -1,3 +1,17 @@
+# REndo 2.6.0
+
+### NEW FEATURES
+* New method `copula2sCOPE`: Two-stage copula endogeneity correction by Yang et al. (2025)
+* New method `copula2sCOPEnp`: Two-stage nonparametric copula control function approach by Hu et al. (2025)
+* New method `copulaBMW`: Nonparametric control function approach by Breitung et al. (2024)
+* New example data for each of the new methods
+
+### SIGNIFICANT USER-VISIBLE CHANGES
+* `copulaIMA`: The formula specification changed to a more canonical form (`y ~ X + P | P`) and newly requires at least 1 exogenous regressor
+* `cdf = "ecdf"`: Only values at the boundaries 0 and 1 are replaced, which changes results for this option
+
+
+
 # REndo 2.5.0
 
 ### NEW FEATURES
