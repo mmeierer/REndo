@@ -24,7 +24,6 @@ Description: Fits linear models with endogenous regressors using latent instrume
     of moment approach that deals with endogeneity in a multilevel setting.
     These are statistical techniques to address the endogeneity problem where no external instrumental variables are needed.
     See the publication related to this package in the Journal of Statistical Software for more details: <doi:10.18637/jss.v107.i03>.
-    Note that with version 2.0.0 sweeping changes were introduced which greatly improve functionality and usability but break backwards compatibility.
 License: GPL-3
 URL: https://github.com/mmeierer/REndo
 BugReports: https://github.com/mmeierer/REndo/issues
