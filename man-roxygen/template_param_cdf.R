@@ -1,5 +1,5 @@
 #' @param cdf Character string specifying the method used to estimate the
-#'   marginal distribution functions of the endogenous regressors.
+#'   marginal distribution functions of the relevant variables.
 #'   See details section.
 #' \describe{
 #'    \item{\code{"adj.ecdf"}}{Adjusted empirical CDF with midrank correction (Liengaard et al., 2025)}
