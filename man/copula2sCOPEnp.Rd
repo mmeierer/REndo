@@ -19,7 +19,7 @@ copula2sCOPEnp(
 \item{data}{A data.frame containing the data of all parts specified in the formula parameter. Variable classes must be set correctly before calling the function. Endogenous regressors must be \code{numeric} or \code{ordered}. Exogenous regressors must be \code{numeric}, \code{factor}, or \code{ordered}.}
 
 \item{npcdistbw.args}{A named list of arguments which are passed to
-\code{\link[np]{npcdistbw}}. To tweak the bandwidth selection for the kernel
+\code{\link[np]{npcdistbw}} to tweak the bandwidth selection for the kernel
 conditional CDF. Runs with the method's defaults if not specified.
 See \code{\link[np]{npcdistbw}} for valid inputs.}
 
@@ -82,7 +82,7 @@ Consider the structural regression model with \eqn{K} endogenous regressors:
 
 \deqn{Y_i = \mu + \sum_{k=1}^{K} P_{i,k} \alpha_k + X_i' \beta + \varepsilon_i}
 
-where \eqn{i=1, \ldots, n } indexes observations,
+where \eqn{i=1, \ldots, n} indexes observations,
 \eqn{Y_i} is the dependent variable,
 \eqn{P_{i,k}} are endogenous regressors (continuous or discrete) that may be correlated
 with the structural error \eqn{\varepsilon_i},
@@ -92,7 +92,7 @@ with the structural error \eqn{\varepsilon_i},
 
 \subsection{Methodology}{
 
-The estimation proceeds in 2 stages (Hu et al. 2025)
+The estimation proceeds in 2 stages (Hu et al. 2025):
 
 \emph{Stage 1}: For each endogenous regressor \eqn{P_k}:
 \enumerate{
@@ -107,11 +107,11 @@ standard normal quantile function.
 \item Repeat for all \eqn{K} endogenous regressors.
 }
 
-\emph{Stage 2}: Add \eqn{\{C_{i,pk}\}, k =1, \ldots, K} to the structural model as
+\emph{Stage 2}: Add \eqn{\{C_{i,pk}\}, k = 1, \ldots, K} to the structural model as
 generated regressors and estimate using OLS (Equation 20):
 \deqn{Y_i = \mu + \sum_{k=1}^{K} P_{i,k}\alpha_k + X_i'\beta +
       \sum_{k=1}^{K} C_{i,pk}\gamma_k + \xi_i}
-where \eqn{\gamma_k} is the coefficient of the copula correction term \eqn{C_{i, pk}} and
+where \eqn{\gamma_k} is the coefficient of the copula correction term \eqn{C_{i,pk}} and
 \eqn{\xi_i} is the new error term.
 
 Note that small but significant quadratic (\code{P.Q}) or cubic (\code{P.C}) coefficients
@@ -159,7 +159,7 @@ required and used as-is, without further estimation.
 For each endogenous term, \code{bws} must contain a
 \code{condbandwidth} object for the conditional CDF \code{(single endo) ~ (all exo)}.
 \code{bws} must be a named list, with each element named after the corresponding
-endogenous terms.
+endogenous term.
 Each element must be estimated for exactly this endogenous term and with the exogenous
 regressors in the same order as in the formula because the bandwidths are applied by
 position.
@@ -209,7 +209,7 @@ which may suggest a potential identification issue (Hu et al. 2025, section 3.5)
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 
-# # Set a random number seed because NP procedure is random
+# Set a random number seed because NP procedure is random
 set.seed(42)
 
 #--------------------------------------------------------------
@@ -247,14 +247,14 @@ summary(res2)
 #--------------------------------------------------------------
 # Example 3: Multiple endogenous regressors with mixed variables.
 
-# To show the extension of 2sCOPEnp with a mixed types of variables
+# To show the extension of 2sCOPEnp with mixed types of variables
 #P1 is continuous lognormal endogenous correlated with X1
 #P2 is ordered factor endogenous (4 levels) correlated with X2
 #X3 is ordered factor exogenous (3 levels)
 
 # True values: mu = 1, alpha1 = -1 (P1), alpha2 = 1 (P2),
 #              beta1 = 2 (X1), beta2 = 0.5 (X2), beta3 = 1 (X3)
-# note that P2.Q may have small significant coefficient. This is expected
+# note that P2.Q may have a small significant coefficient. This is expected
 #when there is stronger endogeneity with discrete ordered regressors.
 
 #--------------------------------------------------------------
@@ -296,7 +296,7 @@ res4 <- copula2sCOPEnp(
 # Tweak the bandwidth selection over multiple iterations
 #
 # This allows us to first search broadly using a cheap method
-# and then further re-fine with a more comprehensive method.
+# and then further refine with a more comprehensive method.
 
 
 # First: Explore (search loosely)
@@ -347,7 +347,7 @@ NBER Working Paper No. 33607.
 
 Park, S. and Gupta, S., (2012), "Handling Endogenous Regressors by
   Joint Estimation Using Copulas",
-  Marketing Science, 31(4), 567-86. \doi{10.1287/mksc.1120.0718}
+  \emph{Marketing Science}, 31(4), 567-86. \doi{10.1287/mksc.1120.0718}
 
 Li, Q. and Racine, J. S. (2008). Nonparametric estimation of conditional CDF and
 quantile functions with mixed categorical and continuous data.
@@ -363,9 +363,9 @@ Hayfield, T. and Racine, J. S. (2008). Nonparametric econometrics: The np packag
 \doi{10.18637/jss.v027.i05}
 }
 \seealso{
-[`vcov()`][vcov.rendo.boots()] for how the variance-covariance matrix is derived
+\code{\link[REndo:vcov.rendo.boots]{vcov}} for how the variance-covariance matrix is derived
 
-[`confint()`][confint.rendo.boots()] for how confidence intervals are derived
+\code{\link[REndo:confint.rendo.boots]{confint}} for how confidence intervals are derived
 
 \code{\link[=summary.rendo.copula.2scope.np]{summary()}} for the summary, incl. the
 table of the selected bandwidths

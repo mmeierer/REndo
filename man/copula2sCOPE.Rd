@@ -18,13 +18,13 @@ copula2sCOPE(
 \item{data}{A data.frame containing the data of all parts specified in the formula parameter. Endogenous regressors must be \code{numeric}.}
 
 \item{cdf}{Character string specifying the method used to estimate the
-  marginal distribution functions of the endogenous regressors.
+  marginal distribution functions of the relevant variables.
   See details section.
 \describe{
    \item{\code{"adj.ecdf"}}{Adjusted empirical CDF with midrank correction (Liengaard et al., 2025)}
    \item{\code{"resc.ecdf"}}{Rescaled empirical CDF=rank(x)/(n+1). }
    \item{\code{"ecdf"}}{Empirical CDF with boundary replacement (Becker et al., 2022).}
-   \item{\code{"kde"}}{Integral of a density estimator via \code{ks::kcde} used in (Park and Gupta, 2012).}
+   \item{\code{"kde"}}{Integral of a density estimator via \code{ks::kcde} used in Park and Gupta (2012).}
   }}
 
 \item{num.boots}{Positive integer giving the number of bootstrap replications
@@ -51,7 +51,7 @@ An object of class \code{rendo.copula.2scope} which is a list that contains:
 \item{\code{labels.pcop}}{The term labels of the generated, auxiliary regressors.}
 }
 \description{
-Fitting the two-stage copula generator regressor approach (2sCOPE) estimator of
+Fitting the two-stage copula generated regressor approach (2sCOPE) estimator of
 Yang et al. (2025) to address endogeneity without any external instruments. This method
 generalises the Park and Gupta (2012) copula correction method to allow for correlation
 between endogenous and exogenous regressors, while also relaxing the required assumption that
@@ -59,7 +59,7 @@ endogenous regressors need to be non-normally distributed.
 
 Compared to Park and Gupta (2012), the 2sCOPE method does not require the endogenous and exogenous
 regressors to be independent. Moreover, 2sCOPE remains consistent when
-endogenous regressors are both normally or near-normally distributed, given
+endogenous regressors are normally or near-normally distributed, given
 that at least one exogenous regressor is non-normally distributed. In that case, the identification
 would then come from the non-normal exogenous regressor instead of the endogenous regressor itself.
 }
@@ -117,9 +117,9 @@ error term.
    Keeps values strictly inside \eqn{(0,1)} but retains the ECDF's desirable large sample properties.
    }
 
-\item{cdf="resc.ecdf"}{Rescaled empirical cdf \deqn{\hat{F}(x_i) = \frac{\text{rank}(x_i)}{n + 1}}.
+\item{cdf="resc.ecdf"}{Rescaled empirical CDF \deqn{\hat{F}(x_i) = \frac{\text{rank}(x_i)}{n + 1}}
    Keeps values strictly inside \eqn{(0,1)} without an arbitrary boundary constant.
-   Compared to "ecdf", the maximum value is  \eqn{\Phi^{-1}(n/(n+1))},
+   Compared to "ecdf", the maximum value is \eqn{\Phi^{-1}(n/(n+1))},
    which is considerably smaller in small samples (e.g., \eqn{\pm 2.8} for \eqn{n=400}).
    
    }
@@ -128,7 +128,7 @@ error term.
    giving \eqn{\Phi^{-1}(10^{-7}) = \pm 5.2} for the boundary observations.
    }
 
-\item{cdf="kde"}{Integral of a density estimator via \code{ks::kcde} used in (Park and Gupta, 2012).}
+\item{cdf="kde"}{Integral of a density estimator via \code{ks::kcde} used in Park and Gupta (2012).}
 
 }
 
@@ -142,8 +142,8 @@ The \code{formula} argument follows a two part notation separated by \code{|}.
 The first part specifies the structural model (e.g. \code{y ~ X + P}).
 The second part identifies the continuous endogenous regressors:
 
-\preformatted{y ~ X + P | P                       # one}
 \preformatted{y ~ X + P1 + log(P2) | P1 + log(P2) # multiple endo}
+\preformatted{y ~ X + P | P                       # endogenous P}
 
 When no exogenous regressor is present, the correction terms reduce to
 the normal scores of each endogenous regressor directly, equivalent to
@@ -203,13 +203,13 @@ res2 <- copula2sCOPE(
 summary(res2)
 
 # -------------------------------------------------------------------
-# Example 3: Normally distributed endogenous P, nonnormal exogenous X
+# Example 3: Normally distributed endogenous P, non-normal exogenous X
 # (Yang et al. 2025, case 3)
 #
-# This example is used to demonstrate that one of 2sCOPE's advantage
-# is that there is a consistent estimation even when
+# This example is used to demonstrate that one of 2sCOPE's advantages
+# is consistent estimation even when
 # the endogenous regressor P is normally distributed, because
-# identification comes from the nonnormal exogenous regressor X.
+# identification comes from the non-normal exogenous regressor X.
 # True values: mu = 1, alpha = 1 (P), beta = -1 (X).
 # -------------------------------------------------------------------
 data("dataCop2sCOPECase3")
@@ -242,16 +242,16 @@ means of an adjusted estimator for the Gaussian copula approach.
 
 Park, S. and Gupta, S., (2012), "Handling Endogenous Regressors by
 Joint Estimation Using Copulas",
-Marketing Science, 31(4), 567-86. \doi{10.1287/mksc.1120.0718}
+\emph{Marketing Science}, 31(4), 567-86. \doi{10.1287/mksc.1120.0718}
 
 Qian, Y., Koschmann, A., and Xie, H. (2024). A practical guide to
 endogeneity correction using copulas. NBER Working Paper No. w32231.
 \doi{10.2139/ssrn.4754776}
 }
 \seealso{
-[`vcov()`][vcov.rendo.boots()] for how the variance-covariance matrix is derived
+\code{\link[REndo:vcov.rendo.boots]{vcov}} for how the variance-covariance matrix is derived
 
-[`confint()`][confint.rendo.boots()] for how confidence intervals are derived
+\code{\link[REndo:confint.rendo.boots]{confint}} for how confidence intervals are derived
 
 \code{\link[REndo:dataCop2sCOPECase1]{dataCop2sCOPECase1},
 \link[REndo:dataCop2sCOPECase2]{dataCop2sCOPECase2},

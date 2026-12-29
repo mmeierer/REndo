@@ -33,12 +33,12 @@ The true parameter values are \code{beta = 1} for \code{X},
 for \code{P2}, and \code{mu = 10} for the intercept. This was simulated as
 an extension to the dataset 'dataCopIMAContExo'. This dataset was created to test
 how well \code{\link[=copulaIMA]{copulaIMA()}} works with an intercept and multiple endogenous regressors.
-N = 5000 to avoid the problem of finite sample bias.
+The sample size is N = 5000 to avoid the problem of finite sample bias.
 }
 \references{
 Haschka, R. E. (2025). Robustness of copula-correction models in causal
   analysis: Exploiting between-regressor correlation.
-  IMA Journal of Management Mathematics, 36, 161-180. \doi{10.1093/imaman/dpae018}
+  \emph{IMA Journal of Management Mathematics}, 36, 161-180. \doi{10.1093/imaman/dpae018}
 }
 \author{
 Kimberly-Anne Lew Chuk Wai \email{kimberlylew12@gmail.com}

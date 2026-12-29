@@ -2,7 +2,7 @@
 % Please edit documentation in R/copula2scopenp_s3.R
 \name{summary.rendo.copula.2scope.np}
 \alias{summary.rendo.copula.2scope.np}
-\title{Summarizing Nonparametric 2sCOPE Model Fits}
+\title{Summarizing 2sCOPEnp Model Fits}
 \usage{
 \method{summary}{rendo.copula.2scope.np}(object, ...)
 }
@@ -11,6 +11,13 @@
 \code{\link[=copula2sCOPEnp]{copula2sCOPEnp()}}.}
 
 \item{...}{ignored}
+}
+\value{
+An object of class \code{summary.rendo.copula.2scope.np}. It is the summary shared by the
+bootstrapped copula methods, extended by:
+
+\item{bws.summaries}{a list with one element per endogenous regressor, each holding
+the table of selected bandwidths described in Details.}
 }
 \description{
 \code{summary} method for a model of class \code{rendo.copula.2scope.np} resulting

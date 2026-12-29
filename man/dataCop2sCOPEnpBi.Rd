@@ -28,7 +28,7 @@ normal distribution with rho_px = 0.5 and rho_pxi = 0.5
 obtained via the indicator function \eqn{P = \mathbf{1}\{\Phi(P^*) > 0.5\}},
 corresponding to a balanced binary treatment (approximately 50\% treated).
 This dataset corresponds to Case 5 of the simulation study in Hu et al.
-(2025) and demonstrates the ability of 2sCOPEnp method to handle
+(2025) and demonstrates the ability of the 2sCOPEnp method to handle
 discrete endogenous regressors.
 The true parameter values are \code{mu = 0} for the intercept,
 \code{alpha = 1} for \code{P} and \code{beta = 2} for \code{X}.
