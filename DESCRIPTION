@@ -1,22 +1,29 @@
 Package: REndo
 Title: Fitting Linear Models with Endogenous Regressors using Latent Instrumental Variables
 Type: Package
-Version: 2.5.0
-Date: 2026-05-06
+Version: 2.6.0
+Date: 2026-12-29
 Authors@R: c(
     person(given="Raluca", family="Gui",         email = "raluca.gui@gmail.com",            role = c("cre","aut")),
     person(given="Markus", family="Meierer",     email = "markus.meierer@business.uzh.ch",  role = "aut"),
     person(given="Rene",   family="Algesheimer", email = "market-research@business.uzh.ch", role = "aut"),
     person(given="Patrik", family="Schilter",    email = "patrik.schilter@gmail.com",       role = "aut"),
     person(given="Kimberly-Anne", family="Lew Chuk Wai", email="kimberlylew12@gmail.com",   role = "aut"))
-Description: Fits linear models with endogenous regressor using latent instrumental variable approaches. 
-    The methods included in the package are Lewbel's (1997) <doi:10.2307/2171884> higher moments approach as well as 
-    Lewbel's (2012) <doi:10.1080/07350015.2012.643126> heteroscedasticity approach, Park and Gupta's (2012) <doi:10.1287/mksc.1120.0718> joint estimation method 
-    that uses Gaussian copula and Kim and Frees's (2007) <doi:10.1007/s11336-007-9008-1> multilevel generalized
-    method of moment approach that deals with endogeneity in a multilevel setting.
+Description: Fits linear models with endogenous regressors using latent instrumental variable approaches. 
+    The methods included in the package are 
+    Ebbes et al.'s (2005) <doi:10.1007/s11129-005-1177-6> latent instrumental variables approach,
+    Lewbel's (1997) <doi:10.2307/2171884> higher moments approach as well as Lewbel's (2012) <doi:10.1080/07350015.2012.643126> heteroskedasticity approach, 
+    Park and Gupta's (2012) <doi:10.1287/mksc.1120.0718> joint estimation method that uses Gaussian copula,
+    Haschka's (2025) <doi:10.1093/imaman/dpae018> copula-based instrumental variable model,
+    Yang et al.'s (2025) <doi:10.1177/00222437241296453> two-stage copula endogeneity correction,
+    Hu et al.'s (2025) (NBER Working Paper No. 33607) <https://www.nber.org/papers/w33607> two-stage nonparametric copula control function approach that supports both continuous and 
+    discrete endogenous regressors without assuming a Gaussian copula structure,
+    Breitung et al.'s (2024) <doi:10.1093/ectj/utae002> nonparametric control function approach which does not
+    require a Gaussian copula assumption,
+    and Kim and Frees's (2007) <doi:10.1007/s11336-007-9008-1> multilevel generalized method 
+    of moment approach that deals with endogeneity in a multilevel setting.
     These are statistical techniques to address the endogeneity problem where no external instrumental variables are needed.
     See the publication related to this package in the Journal of Statistical Software for more details: <doi:10.18637/jss.v107.i03>.
-    Note that with version 2.0.0 sweeping changes were introduced which greatly improve functionality and usability but break backwards compatibility.
 License: GPL-3
 URL: https://github.com/mmeierer/REndo
 BugReports: https://github.com/mmeierer/REndo/issues
@@ -38,14 +45,16 @@ Imports:
     corpcor (>= 1.6.9),
     Rcpp (>= 1.0.3), 
     lmtest (>= 0.9-35),
-    copula (>= 1.0-0),
+    np (>= 0.80-1),
     ks (>= 1.10.0)
 Suggests:
-    testthat,
+    testthat (>= 3.1.5),
     covr,
     R.rsp
 LinkingTo: Rcpp, RcppEigen
 Encoding: UTF-8
-RoxygenNote: 7.3.3
 VignetteBuilder: R.rsp
 LazyData: true
+Config/roxygen2/version: 8.1.1
+Config/testthat/edition: 3
+Config/testthat/start-first: copula2scopenp_interface-correctness

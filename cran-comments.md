@@ -1,9 +1,11 @@
 # Comment from the authors
 
-This is version 2.5.0 which:
+This is version 2.6.0 which:
 
-- Adds a new method `copulaIMA` which implements the copula-based Instrumental Variable Model (IMA) by Haschka (2025)
-- Fixes CRAN notes regarding tests for `multilevelIV` and HTML issues in the documentation
+- Adds the new methods `copula2sCOPE`, `copula2sCOPEnp` and `copulaBMW`. They were implemented from the original papers and are tested to recover the true parameters of data simulated after the papers' simulation designs
+- Changes the formula specification of `copulaIMA` and its handling of `cdf = "ecdf"`
+
+The examples of `copula2sCOPEnp` are only run in interactive sessions because the nonparametric bandwidth selection is slow.
 
 
 

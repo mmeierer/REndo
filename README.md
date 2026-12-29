@@ -12,10 +12,10 @@ Status](https://www.r-pkg.org/badges/version/REndo)](https://cran.r-project.org/
 Downloads](https://cranlogs.r-pkg.org/badges/REndo)](https://cran.r-project.org/package=REndo)
 [![Repo
 Status](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
-[![DOI:10.18637/jss.v107.i03](http://img.shields.io/badge/DOI-10.18637/jss.v107.i03-197DBE.svg)](https://doi.org/10.18637/jss.v107.i03)
+[![DOI:10.18637/jss.v107.i03](https://img.shields.io/badge/DOI-10.18637/jss.v107.i03-197DBE.svg)](https://doi.org/10.18637/jss.v107.i03)
 
 See our publication in JSS for more details on the methods and usage:
-[doi:10.18637/jss.v107.i03](http://dx.doi.org/10.18637/jss.v107.i03)
+[doi:10.18637/jss.v107.i03](https://doi.org/10.18637/jss.v107.i03)
 
 # The REndo Package
 
@@ -37,23 +37,28 @@ REndo implements the following instrument-free methods:
 1)  latent instrumental variables approach (Ebbes, Wedel, Boeckenholt,
     and Steerneman 2005)
 
-2)  higher moments estimation (Lewbel 1997)
+2)  joint estimation using copula (Park and Gupta 2012)
 
-3)  heteroskedastic error approach (Lewbel 2012)
+3)  higher moments estimation (Lewbel 1997)
 
-4)  joint estimation using copula (Park and Gupta 2012)
+4)  heteroskedastic error approach (Lewbel 2012)
 
-5)  multilevel GMM (Kim and Frees 2007)
+5)  copula-based instrumental variable model (Haschka 2025)
 
-## The new version - REndo 2.0.0
+6)  two-stage copula endogeneity correction (Yang et al. 2025)
 
-The new version of **REndo** comes with a lot of improvements in terms
-of code optimization as well as different syntax for all functions.
+7)  two-stage nonparametric copula endogeneity correction (Hu et
+    al. 2025)
+
+8)  Nonparametric control function with asymptotic theory (Breitung et
+    al. 2024)
+
+9)  multilevel GMM (Kim and Frees 2007)
 
 ## Walk-Through
 
-Below, we present the syntax for each of the 5 implemented
-instrument-free methods:
+Below, we present the syntax for each of the implemented instrument-free
+methods:
 
 ### **Latent Instrumental Variables**
 
@@ -105,25 +110,14 @@ three arguments:
 A set of six instruments can be constructed, which should be specified
 in the **iiv** argument of **IIV()**:
 
-- **g** - for
-  ![(G\_{t} - \bar{G})](https://latex.codecogs.com/png.latex?%28G_%7Bt%7D%20-%20%5Cbar%7BG%7D%29 "(G_{t} - \bar{G})"),
-- **gp** - for
-  ![(G\_{t} - \bar{G})(P\_{t}-\bar{P})](https://latex.codecogs.com/png.latex?%28G_%7Bt%7D%20-%20%5Cbar%7BG%7D%29%28P_%7Bt%7D-%5Cbar%7BP%7D%29 "(G_{t} - \bar{G})(P_{t}-\bar{P})"),
-- **gy** - for
-  ![(G\_{t} - \bar{G})(Y\_{t}-\bar{Y})](https://latex.codecogs.com/png.latex?%28G_%7Bt%7D%20-%20%5Cbar%7BG%7D%29%28Y_%7Bt%7D-%5Cbar%7BY%7D%29 "(G_{t} - \bar{G})(Y_{t}-\bar{Y})"),
-- **yp** - for
-  ![(Y\_{t} - \bar{Y})(P\_{t}-\bar{P})](https://latex.codecogs.com/png.latex?%28Y_%7Bt%7D%20-%20%5Cbar%7BY%7D%29%28P_%7Bt%7D-%5Cbar%7BP%7D%29 "(Y_{t} - \bar{Y})(P_{t}-\bar{P})"),
-- **p2** - for
-  ![(P\_{t} - \bar{P})^2](https://latex.codecogs.com/png.latex?%28P_%7Bt%7D%20-%20%5Cbar%7BP%7D%29%5E2 "(P_{t} - \bar{P})^2"),
-- **y2** - for
-  ![(Y\_{t} - \bar{Y})^2](https://latex.codecogs.com/png.latex?%28Y_%7Bt%7D%20-%20%5Cbar%7BY%7D%29%5E2 "(Y_{t} - \bar{Y})^2").
+- **g** - for $(G_{t} - \bar{G})$,
+- **gp** - for $(G_{t} - \bar{G})(P_{t}-\bar{P})$,
+- **gy** - for $(G_{t} - \bar{G})(Y_{t}-\bar{Y})$,
+- **yp** - for $(Y_{t} - \bar{Y})(P_{t}-\bar{P})$,
+- **p2** - for $(P_{t} - \bar{P})^2$,
+- **y2** - for $(Y_{t} - \bar{Y})^2$.
 
-where
-![G=G(X\_{t})](https://latex.codecogs.com/png.latex?G%3DG%28X_%7Bt%7D%29 "G=G(X_{t})")
-can be either ![x^2](https://latex.codecogs.com/png.latex?x%5E2 "x^2"),
-![x^3](https://latex.codecogs.com/png.latex?x%5E3 "x^3"),
-![ln(x)](https://latex.codecogs.com/png.latex?ln%28x%29 "ln(x)") or
-![\frac{1}{x}](https://latex.codecogs.com/png.latex?%5Cfrac%7B1%7D%7Bx%7D "\frac{1}{x}")
+where $G=G(X_{t})$ can be either $x^2$, $x^3$, $ln(x)$ or $\frac{1}{x}$
 and should be specified in the **g** argument of the third RHS of the
 formula, as **x2, x3, lnx** or **1/x**. In case of internal instruments
 built only from the endogenous regressor, e.g. **p2**, or from the
@@ -147,6 +141,62 @@ variables is a convenient feature of the function, since it increases
 the efficiency of the estimates. Transformation of the explanatory
 variables, such as I(X), ln(X) are possible both in the model
 specification as well as in the IIV() specification.
+
+### **Copula-based Instrumental Variable Model**
+
+    copulaIMA(y ~ X + P | P, data, cdf, num.boots)
+
+Haschka’s (2025) IMA corrects endogeneity with Gaussian copulas. Unlike
+the copula correction of Park and Gupta (2012), it allows the endogenous
+regressors **P** to be correlated with the exogenous regressors **X**.
+
+It requires continuous endogenous regressors (at least one non-normal),
+at least one exogenous regressor and a normally distributed error.
+Exogenous regressors must be numeric but need not be continuous,
+e.g. binary.
+
+### **Two-Stage Copula Endogeneity Correction**
+
+    copula2sCOPE(y ~ X + P | P, data, cdf, num.boots)
+
+Yang et al.’s (2025) 2sCOPE generalises the copula correction of Park
+and Gupta (2012). It allows the endogenous regressors **P** to be
+correlated with the exogenous regressors **X**. If at least one
+exogenous regressor is non-normal, **P** may even be normally
+distributed.
+
+It requires continuous endogenous regressors. Exogenous regressors can
+be of any type. Without any, the method is equivalent to Park and Gupta
+(2012) and **P** must be non-normal.
+
+### **Two-Stage Nonparametric Copula Endogeneity Correction**
+
+    copula2sCOPEnp(y ~ X + P | P, data, npcdistbw.args, bws, num.boots)
+
+Hu et al.’s (2025) 2sCOPEnp builds the copula correction from a
+nonparametric kernel estimate of the conditional CDF of each endogenous
+regressor **P** given the exogenous regressors **X**. This relaxes the
+Gaussian copula assumption and also supports discrete endogenous
+regressors.
+
+It requires at least one exogenous regressor. Endogenous regressors must
+be numeric or ordered, exogenous regressors numeric, factor or ordered.
+If **P** is independent of **X**, the method reduces to Park and Gupta
+(2012).
+
+### **Nonparametric Control Function**
+
+    copulaBMW(y ~ X + P | P, data, cdf, num.boots)
+
+Breitung et al.’s (2024) BMW is a copula-based control function approach
+with asymptotic theory. It regresses each endogenous regressor **P** on
+the exogenous regressors **X** and builds the correction terms from the
+residuals. It does not require a Gaussian copula assumption and allows
+conditional heteroskedasticity of the structural error.
+
+It requires continuous endogenous regressors and at least one exogenous
+regressor, which can be of any type. The part of **P** not explained by
+**X** must be non-normal.
 
 ### **Multilevel GMM**
 
