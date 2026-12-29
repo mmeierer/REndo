@@ -11,6 +11,7 @@ Authors@R: c(
     person(given="Kimberly-Anne", family="Lew Chuk Wai", email="kimberlylew12@gmail.com",   role = "aut"))
 Description: Fits linear models with endogenous regressors using latent instrumental variable approaches. 
     The methods included in the package are 
+    Ebbes et al.'s (2005) <doi:10.1007/s11129-005-1177-6> latent instrumental variables approach,
     Lewbel's (1997) <doi:10.2307/2171884> higher moments approach as well as Lewbel's (2012) <doi:10.1080/07350015.2012.643126> heteroskedasticity approach, 
     Park and Gupta's (2012) <doi:10.1287/mksc.1120.0718> joint estimation method that uses Gaussian copula,
     Haschka's (2025) <doi:10.1093/imaman/dpae018> copula-based instrumental variable model,
