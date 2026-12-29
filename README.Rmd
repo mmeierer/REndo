@@ -35,19 +35,19 @@ REndo implements the following instrument-free methods:
 
 (1) latent instrumental variables approach (Ebbes, Wedel, Boeckenholt, and Steerneman 2005)
 
-(2) higher moments estimation (Lewbel 1997)
+(2) joint estimation using copula (Park and Gupta 2012) 
 
-(3) heteroskedastic error approach (Lewbel 2012)
+(3) higher moments estimation (Lewbel 1997)
 
-(4) joint estimation using copula (Park and Gupta 2012) 
+(4) heteroskedastic error approach (Lewbel 2012)
 
 (5) copula-based instrumental variable model (Haschka 2025)
 
 (6) two-stage copula endogeneity correction (Yang et al. 2025)
 
-(7) Nonparametric control function with asymptotic theory (Breitung et al. 2024)
+(7) two-stage nonparametric copula endogeneity correction (Hu et al. 2025)
 
-(8) two-stage nonparametric copula endogeneity correction (Hu et al. 2025)
+(8) Nonparametric control function with asymptotic theory (Breitung et al. 2024)
 
 (9) multilevel GMM (Kim and Frees 2007)
 
