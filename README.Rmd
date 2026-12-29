@@ -111,7 +111,7 @@ copulaIMA(y ~ X + P | P, data, cdf, num.boots)
 
 Haschka's (2025) IMA corrects endogeneity with Gaussian copulas. Unlike the copula correction of Park and Gupta (2012), it allows the endogenous regressors **P** to be correlated with the exogenous regressors **X**.
 
-It requires continuous endogenous regressors (at least one non-normal), at least one exogenous regressor and a normally distributed error. Exogenous regressors must be numeric but need not be continuous, e.g. binary. Standard errors are bootstrapped.
+It requires continuous endogenous regressors (at least one non-normal), at least one exogenous regressor and a normally distributed error. Exogenous regressors must be numeric but need not be continuous, e.g. binary.
 
 ### **Two-Stage Copula Endogeneity Correction**
 
