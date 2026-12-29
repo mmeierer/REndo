@@ -22,7 +22,7 @@
 #' @template template_param_formuladataverbose
 #' @template template_param_numboots
 #' @param npcdistbw.args A named list of arguments which are passed to
-#' \code{\link[np]{npcdistbw}}. To tweak the bandwidth selection for the kernel
+#' \code{\link[np]{npcdistbw}} to tweak the bandwidth selection for the kernel
 #' conditional CDF. Runs with the method's defaults if not specified.
 #' See \code{\link[np]{npcdistbw}} for valid inputs.
 #' @param bws A named list of estimated \code{condbandwidth} objects (outputs of
