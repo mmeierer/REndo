@@ -138,13 +138,15 @@ Hu et al.'s (2025) 2sCOPEnp builds the copula correction from a nonparametric ke
 
 It requires at least one exogenous regressor. Endogenous regressors must be numeric or ordered, exogenous regressors numeric, factor or ordered. If **P** is independent of **X**, the method reduces to Park and Gupta (2012).
 
-### **Nonparametric Control Function (BMW method)** 
+### **Nonparametric Control Function (BMW)**
 
 ```
 copulaBMW(y ~ X + P | P, data, cdf, num.boots)
 ```
 
-Here **y** is the response variable, **X+P** represents the model to be estimated; the second part lists the endogenous regressors. The second argument is the name of the dataset. **num.boots** sets the number of bootstrap replications used to compute standard errors (default 1000). The argument **cdf** specifies the estimator used to transform regressors to normal scores (options are **"ecdf"**, **"adj.ecdf"**, **"resc.ecdf"**, and **"kde"**) and is applied to all regressors. The method regresses each endogenous regressor $P_k$ on the exogenous regressors $X$ directly in the **original space**, then applies the CDF to the first-stage residuals. The method does not require a Gaussian copula assumption on the distribution of the structural error and the endogenous regressor error. The method only assumes $f(e) \sim N(0,1)$. It also allows conditional heteroskedasticity of the structural error. The BMW estimator is a copula-based method in REndo with formal asymptotic theory. BMW comes with mathematical proofs that the estimates are consistent (converge to true values as $n \to \infty$), asymptotically normally distributed, and that bootstrap standard errors are valid.
+Breitung et al.'s (2024) BMW is a copula-based control function approach with asymptotic theory. It regresses each endogenous regressor **P** on the exogenous regressors **X** and builds the correction terms from the residuals. It does not require a Gaussian copula assumption and allows conditional heteroskedasticity of the structural error.
+
+It requires continuous endogenous regressors and at least one exogenous regressor, which can be of any type. The part of **P** not explained by **X** must be non-normal.
 
 ### **Multilevel GMM**
 
