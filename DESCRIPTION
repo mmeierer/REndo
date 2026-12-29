@@ -12,7 +12,7 @@ Authors@R: c(
 Description: Fits linear models with endogenous regressor using latent instrumental variable approaches. 
     The methods included in the package are 
     Lewbel's (1997) <doi:10.2307/2171884> higher moments approach as well as Lewbel's (2012) <doi:10.1080/07350015.2012.643126> heteroscedasticity approach, 
-    Park and Gupta's (2012) <doi:10.1287/mksc.1120.0718>, 
+    Park and Gupta's (2012) <doi:10.1287/mksc.1120.0718> joint estimation method that uses Gaussian copula,
     Haschka's (2025) <doi:10.1093/imaman/dpae018> copula-based instrumental variable model,
     Yang et al.'s (2025) <doi:10.1177/00222437241296453> a two-stage copula correction joint estimation method that uses Gaussian copula,
     Hu et al.'s (2025) (NBER Working Paper No. 33607) <https://www.nber.org/papers/w33607> a two-stage nonparametric copula control function approach that supports both continuous and 
