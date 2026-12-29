@@ -10,9 +10,9 @@
 #'    Keeps values strictly inside \eqn{(0,1)} but retains the ECDF's desirable large sample properties.
 #'    }
 #'
-#' \item{cdf="resc.ecdf"}{Rescaled empirical cdf \deqn{\hat{F}(x_i) = \frac{\text{rank}(x_i)}{n + 1}}.
+#' \item{cdf="resc.ecdf"}{Rescaled empirical CDF \deqn{\hat{F}(x_i) = \frac{\text{rank}(x_i)}{n + 1}}
 #'    Keeps values strictly inside \eqn{(0,1)} without an arbitrary boundary constant.
-#'    Compared to "ecdf", the maximum value is  \eqn{\Phi^{-1}(n/(n+1))},
+#'    Compared to "ecdf", the maximum value is \eqn{\Phi^{-1}(n/(n+1))},
 #'    which is considerably smaller in small samples (e.g., \eqn{\pm 2.8} for \eqn{n=400}).
 #'    <%= if (exists("resc.ecdf.details.addition")) resc.ecdf.details.addition else "" %>
 #'    }
@@ -21,7 +21,7 @@
 #'    giving \eqn{\Phi^{-1}(10^{-7}) = \pm 5.2} for the boundary observations.
 #'    }
 #'
-#' \item{cdf="kde"}{Integral of a density estimator via \code{ks::kcde} used in (Park and Gupta, 2012).}
+#' \item{cdf="kde"}{Integral of a density estimator via \code{ks::kcde} used in Park and Gupta (2012).}
 #'
 #' }
 #'
