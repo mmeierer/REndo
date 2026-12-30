@@ -1,7 +1,7 @@
 #' Two-Stage Copula Generated Regressor Approach (2sCOPE)
 #'
 #' @description
-#' Fitting the two-stage copula generator regressor approach (2sCOPE) estimator of
+#' Fitting the two-stage copula generated regressor approach (2sCOPE) estimator of
 #' Yang et al. (2025) to address endogeneity without any external instruments. This method
 #' generalises the Park and Gupta (2012) copula correction method to allow for correlation
 #' between endogenous and exogenous regressors, while also relaxing the required assumption that
@@ -9,7 +9,7 @@
 #'
 #' Compared to Park and Gupta (2012), the 2sCOPE method does not require the endogenous and exogenous
 #' regressors to be independent. Moreover, 2sCOPE remains consistent when
-#' endogenous regressors are both normally or near-normally distributed, given
+#' endogenous regressors are normally or near-normally distributed, given
 #' that at least one exogenous regressor is non-normally distributed. In that case, the identification
 #' would then come from the non-normal exogenous regressor instead of the endogenous regressor itself.
 #'
@@ -67,8 +67,8 @@
 #' The first part specifies the structural model (e.g. \code{y ~ X + P}).
 #' The second part identifies the continuous endogenous regressors:
 #'
-#' \preformatted{y ~ X + P | P                       # one}
 #' \preformatted{y ~ X + P1 + log(P2) | P1 + log(P2) # multiple endo}
+#' \preformatted{y ~ X + P | P                       # endogenous P}
 #'
 #' When no exogenous regressor is present, the correction terms reduce to
 #' the normal scores of each endogenous regressor directly, equivalent to
@@ -130,13 +130,13 @@
 #' summary(res2)
 #'
 #' # -------------------------------------------------------------------
-#' # Example 3: Normally distributed endogenous P, nonnormal exogenous X
+#' # Example 3: Normally distributed endogenous P, non-normal exogenous X
 #' # (Yang et al. 2025, case 3)
 #' #
-#' # This example is used to demonstrate that one of 2sCOPE's advantage
-#' # is that there is a consistent estimation even when
+#' # This example is used to demonstrate that one of 2sCOPE's advantages
+#' # is consistent estimation even when
 #' # the endogenous regressor P is normally distributed, because
-#' # identification comes from the nonnormal exogenous regressor X.
+#' # identification comes from the non-normal exogenous regressor X.
 #' # True values: mu = 1, alpha = 1 (P), beta = -1 (X).
 #' # -------------------------------------------------------------------
 #' data("dataCop2sCOPECase3")

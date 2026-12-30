@@ -20,8 +20,8 @@
 #' instrumental variable identification.
 #'
 #' The IMA method requires a normally distributed structural error. At least one endogenous
-#' regressor \eqn{P_{i,k}} is continuously and nonnormally distributed. It does not
-#' require that the exogenous regressors \eqn{X_i} be independent of the endogenous
+#' regressor \eqn{P_{i,k}} must be continuously and non-normally distributed. The method
+#' does not require the exogenous regressors \eqn{X_i} to be independent of the endogenous
 #' regressors \eqn{P_{i,k}} or to satisfy any distributional requirement, i.e., \eqn{X_i}
 #' may be binary or non-continuously distributed. This method supports only continuous
 #' endogenous regressors. At least one exogenous regressor is required. Without
@@ -67,10 +67,10 @@
 #'         \hat{\varepsilon}_{K}} as additional regressors and estimate by OLS.
 #' }
 #'
-#' Haschka (2025) reported that simulation results showed that copula-based IMA
+#' Haschka (2025) reported simulation results showing that the copula-based IMA
 #' estimator may exhibit a slightly larger bias than alternative two-stage
 #' approaches when the sample size is very small (e.g., n = 100) and with intercept.
-#' However, the bias decreases rapidly as sample size increases and become
+#' However, the bias decreases rapidly as sample size increases and becomes
 #' negligible for moderate sample sizes (around n >= 600). The estimator appears
 #' asymptotically unbiased.
 #'
@@ -88,7 +88,7 @@
 #'
 #' In typical applied settings the model includes an intercept. The
 #' no-intercept specification (\code{-1}) is primarily used in simulation
-#' studies following the design of (Haschka (2025) Section 4.1)
+#' studies following the design of Haschka (2025, Section 4.1)
 #' and is unlikely to be appropriate for real datasets.
 #'
 #' The formula may not contain interaction terms (e.g. \code{X:P} or \code{X*P})

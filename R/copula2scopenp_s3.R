@@ -1,4 +1,4 @@
-#' Summarizing Nonparametric 2sCOPE Model Fits
+#' Summarizing 2sCOPEnp Model Fits
 #'
 #' @param object an object of class `rendo.copula.2scope.np`, a result of a call to
 #'   [copula2sCOPEnp()].
@@ -24,6 +24,13 @@
 #' * **Bandwidth**: Continuous variables only: The bandwidth in original units.
 #' * **Lambda**: Discrete variables only (`ordered`/`unordered`): The estimated bandwidth.
 #' * **Lambda Max**: Discrete variables only: The maximum possible value of `Lambda`.
+#'
+#' @return
+#' An object of class `summary.rendo.copula.2scope.np`. It is the summary shared by the
+#' bootstrapped copula methods, extended by:
+#'
+#' \item{bws.summaries}{a list with one element per endogenous regressor, each holding
+#' the table of selected bandwidths described in Details.}
 #'
 #' @seealso [np::npcdistbw()], [copula2sCOPEnp()]
 #'

@@ -23,7 +23,7 @@ regressor \code{P} and one non-normal exogenous regressor \code{X}
 (Exp(1)), correlated with each other (rho_px = 0.5). The endogeneity
 strength is rho_pxi = 0.5. This dataset corresponds to another type of Case 2
 of Yang et al. (2025) and demonstrates a key advantage of
-2sCOPE. The method is still consistently estimating, even when the endogenous regressor \code{P}
+2sCOPE. The method still estimates consistently, even when the endogenous regressor \code{P}
 is normally distributed, because the identification comes from the non-normal
 exogenous regressor \code{X}.
 The true parameter values are \code{mu = 1} for the intercept,

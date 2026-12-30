@@ -22,7 +22,7 @@
 #' @template template_param_formuladataverbose
 #' @template template_param_numboots
 #' @param npcdistbw.args A named list of arguments which are passed to
-#' \code{\link[np]{npcdistbw}}. To tweak the bandwidth selection for the kernel
+#' \code{\link[np]{npcdistbw}} to tweak the bandwidth selection for the kernel
 #' conditional CDF. Runs with the method's defaults if not specified.
 #' See \code{\link[np]{npcdistbw}} for valid inputs.
 #' @param bws A named list of estimated \code{condbandwidth} objects (outputs of
@@ -38,7 +38,7 @@
 #'
 #' \deqn{Y_i = \mu + \sum_{k=1}^{K} P_{i,k} \alpha_k + X_i' \beta + \varepsilon_i}
 #'
-#' where \eqn{i=1, \ldots, n } indexes observations,
+#' where \eqn{i=1, \ldots, n} indexes observations,
 #' \eqn{Y_i} is the dependent variable,
 #' \eqn{P_{i,k}} are endogenous regressors (continuous or discrete) that may be correlated
 #' with the structural error \eqn{\varepsilon_i},
@@ -48,7 +48,7 @@
 #'
 #' ## Methodology
 #'
-#' The estimation proceeds in 2 stages (Hu et al. 2025)
+#' The estimation proceeds in 2 stages (Hu et al. 2025):
 #'
 #' \emph{Stage 1}: For each endogenous regressor \eqn{P_k}:
 #' \enumerate{
@@ -63,11 +63,11 @@
 #'   \item Repeat for all \eqn{K} endogenous regressors.
 #' }
 #'
-#' \emph{Stage 2}: Add \eqn{\{C_{i,pk}\}, k =1, \ldots, K} to the structural model as
+#' \emph{Stage 2}: Add \eqn{\{C_{i,pk}\}, k = 1, \ldots, K} to the structural model as
 #' generated regressors and estimate using OLS (Equation 20):
 #' \deqn{Y_i = \mu + \sum_{k=1}^{K} P_{i,k}\alpha_k + X_i'\beta +
 #'       \sum_{k=1}^{K} C_{i,pk}\gamma_k + \xi_i}
-#' where \eqn{\gamma_k} is the coefficient of the copula correction term \eqn{C_{i, pk}} and
+#' where \eqn{\gamma_k} is the coefficient of the copula correction term \eqn{C_{i,pk}} and
 #' \eqn{\xi_i} is the new error term.
 #'
 #' Note that small but significant quadratic (\code{P.Q}) or cubic (\code{P.C}) coefficients
@@ -113,7 +113,7 @@
 #' For each endogenous term, \code{bws} must contain a
 #' \code{condbandwidth} object for the conditional CDF \code{(single endo) ~ (all exo)}.
 #' \code{bws} must be a named list, with each element named after the corresponding
-#' endogenous terms.
+#' endogenous term.
 #' Each element must be estimated for exactly this endogenous term and with the exogenous
 #' regressors in the same order as in the formula because the bandwidths are applied by
 #' position.
@@ -179,11 +179,10 @@
 #' \link[REndo:dataCop2sCOPEnpMulti]{dataCop2sCOPEnpMulti}} for detailed
 #' information about the simulated datasets
 #'
-#' @examples
+#' @examplesIf interactive()
 #'
-#' \dontrun{
-#' # # Set a random number seed because NP procedure is random
-#' # set.seed(42)
+#' # Set a random number seed because NP procedure is random
+#' set.seed(42)
 #'
 #' #--------------------------------------------------------------
 #' # Example 1: Continuous endogenous regressor
@@ -220,14 +219,14 @@
 #' #--------------------------------------------------------------
 #' # Example 3: Multiple endogenous regressors with mixed variables.
 #'
-#' # To show the extension of 2sCOPEnp with a mixed types of variables
+#' # To show the extension of 2sCOPEnp with mixed types of variables
 #' #P1 is continuous lognormal endogenous correlated with X1
 #' #P2 is ordered factor endogenous (4 levels) correlated with X2
 #' #X3 is ordered factor exogenous (3 levels)
 #'
 #' # True values: mu = 1, alpha1 = -1 (P1), alpha2 = 1 (P2),
 #' #              beta1 = 2 (X1), beta2 = 0.5 (X2), beta3 = 1 (X3)
-#' # note that P2.Q may have small significant coefficient. This is expected
+#' # note that P2.Q may have a small significant coefficient. This is expected
 #' #when there is stronger endogeneity with discrete ordered regressors.
 #'
 #' #--------------------------------------------------------------
@@ -269,7 +268,7 @@
 #' # Tweak the bandwidth selection over multiple iterations
 #' #
 #' # This allows us to first search broadly using a cheap method
-#' # and then further re-fine with a more comprehensive method.
+#' # and then further refine with a more comprehensive method.
 #'
 #'
 #' # First: Explore (search loosely)
@@ -310,8 +309,6 @@
 #' )
 #'
 #' #--------------------------------------------------------------
-#'
-#' }
 #'
 #' @md
 #' @export

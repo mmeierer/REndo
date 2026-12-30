@@ -2,7 +2,7 @@
 % Please edit documentation in R/copulabmw_interface.R
 \name{copulaBMW}
 \alias{copulaBMW}
-\title{Copula-based Endogeneity Correction with Asymptotic properties (BMW)}
+\title{Copula-based Endogeneity Correction with Asymptotic Properties (BMW)}
 \usage{
 copulaBMW(
   formula,
@@ -18,13 +18,13 @@ copulaBMW(
 \item{data}{A data.frame containing the data of all parts specified in the formula parameter. Endogenous regressors must be \code{numeric}.}
 
 \item{cdf}{Character string specifying the method used to estimate the
-  marginal distribution functions of the endogenous regressors.
+  marginal distribution functions of the relevant variables.
   See details section.
 \describe{
-   \item{\code{"adj.ecdf"}}{Adjusted empirical CDF with midrank correction (Liengaard et al., 2024)}
+   \item{\code{"adj.ecdf"}}{Adjusted empirical CDF with midrank correction (Liengaard et al., 2025)}
    \item{\code{"resc.ecdf"}}{Rescaled empirical CDF=rank(x)/(n+1). The theoretical recommendation of Breitung et al. (2024), Eq 2.3.}
    \item{\code{"ecdf"}}{Empirical CDF with boundary replacement (Becker et al., 2022).}
-   \item{\code{"kde"}}{Integral of a density estimator via \code{ks::kcde} used in (Park and Gupta, 2012).}
+   \item{\code{"kde"}}{Integral of a density estimator via \code{ks::kcde} used in Park and Gupta (2012).}
   }}
 
 \item{num.boots}{Positive integer giving the number of bootstrap replications
@@ -68,7 +68,7 @@ Consider the structural regression with \eqn{K} endogenous regressors:
 
 where \eqn{i=1, \ldots, n} is the number of observations,
 \eqn{Y_i} is the dependent variable,
-\eqn{P_{i,k}} are the continuous endogenous regressors correlated with \eqn{\varepsilon_i}
+\eqn{P_{i,k}} are the continuous endogenous regressors correlated with \eqn{\varepsilon_i},
 \eqn{X_i} is a vector of exogenous regressors uncorrelated with \eqn{\varepsilon_i} and
 \eqn{\mu, \alpha_k, \beta} are the structural model parameters.
 The endogenous variables and the error can be decomposed as:
@@ -121,7 +121,7 @@ residuals.
 
 \subsection{CDF Methods}{
 \describe{
-\item{cdf="adj.ecdf"}{Adjusted empirical CDF with midrank correction (Liengaard et al., 2024).
+\item{cdf="adj.ecdf"}{Adjusted empirical CDF with midrank correction (Liengaard et al., 2025).
    \deqn{\hat{F}(x_i) = \frac{1}{2n} + \frac{n-1}{n^2} \sum_{i=1}^{n} \mathbf{1}(P_i \leq x)}
    where n is the sample size, \eqn{P_i} is the endogenous regressor for
    observation i = 1,..,n and \eqn{\mathbf{1} (.)} is the indicator function.
@@ -130,18 +130,19 @@ residuals.
    Keeps values strictly inside \eqn{(0,1)} but retains the ECDF's desirable large sample properties.
    }
 
-\item{cdf="resc.ecdf"}{Rescaled empirical cdf \deqn{\hat{F}(x_i) = \frac{\text{rank}(x_i)}{n + 1}}.
+\item{cdf="resc.ecdf"}{Rescaled empirical CDF \deqn{\hat{F}(x_i) = \frac{\text{rank}(x_i)}{n + 1}}
    Keeps values strictly inside \eqn{(0,1)} without an arbitrary boundary constant.
-   Compared to "ecdf", the maximum value is  \eqn{\Phi^{-1}(n/(n+1))},
+   Compared to "ecdf", the maximum value is \eqn{\Phi^{-1}(n/(n+1))},
    which is considerably smaller in small samples (e.g., \eqn{\pm 2.8} for \eqn{n=400}).
    Breitung et al. (2024) adopts this as their theoretical recommendation. For their method (\code{copulaBMW()}), the point estimates may vary significantly when the sample size is small (e.g., n < 1000) because the boundary observations exert high leverage in the augmented OLS regression. They explain this finite-sample bias through their tail decay condition (copulaBMW's Assumption A5).
    }
 
-\item{cdf="ecdf"}{Standard empirical CDF with \eqn{10^{-7}} boundary replacement,
-   giving \eqn{\Phi^{-1}(10^{-7}) = \pm 5.2} for the boundary observations.
+\item{cdf="ecdf"}{Standard empirical CDF with boundary replacement: Values of
+   0 and 1 are replaced by \eqn{10^{-7}} and \eqn{1 - 10^{-7}} to avoid
+   \eqn{\Phi^{-1}(0) = -\infty} and \eqn{\Phi^{-1}(1) = +\infty}.
    }
 
-\item{cdf="kde"}{Integral of a density estimator via \code{ks::kcde} used in (Park and Gupta, 2012).}
+\item{cdf="kde"}{Integral of a density estimator via \code{ks::kcde} used in Park and Gupta (2012).}
 
 }
 
@@ -152,7 +153,7 @@ performance (Liengaard et al. 2025).
 \subsection{Parameter \code{formula}}{
 
 The \code{formula} argument follows a two part notation separated by \code{|}.
-The first part specifies the structural model (e.g \code{y ~ X + P}).
+The first part specifies the structural model (e.g. \code{y ~ X + P}).
 The second part identifies the continuous endogenous regressors:
 
 \preformatted{y ~ X + P | P                       # endogenous P}
@@ -176,10 +177,10 @@ are computed using only successful bootstrap replications.
 #------------------------------------------------------------------------
 # Example 1: Single endogenous regressor, correlated with
 # exogenous regressor (Breitung, Meyer, Wied 2024, Section 4,
-# Inspired by DGP1 with delta = 1 (correlation between x and P), rho = 0.9 (endogeneity),
-# x ~ Gamma(1,1), e ~ lognormal(0,1) first stage error)
+# Inspired by DGP1 with delta = 1 (correlation between X and P), rho = 0.9 (endogeneity),
+# X ~ Gamma(1,1), e ~ lognormal(0,1) first stage error)
 # n = 1000
-# True Parameters: mu = 1 (intercept), beta = -1 (X), alpha = 1 (P).
+# True parameters: mu = 1 (intercept), beta = -1 (X), alpha = 1 (P).
 #------------------------------------------------------------------------
 data("dataCopBMW")
 res_bmw <- copulaBMW(
@@ -228,16 +229,16 @@ means of an adjusted estimator for the Gaussian copula approach.
 
 Park, S. and Gupta, S., (2012), "Handling Endogenous Regressors by
 Joint Estimation Using Copulas",
-Marketing Science, 31(4), 567-86. \doi{10.1287/mksc.1120.0718}
+\emph{Marketing Science}, 31(4), 567-86. \doi{10.1287/mksc.1120.0718}
 
 Qian, Y., Koschmann, A., and Xie, H. (2024). A practical guide to
 endogeneity correction using copulas. NBER Working Paper No. w32231.
 \doi{10.2139/ssrn.4754776}
 }
 \seealso{
-[`vcov()`][vcov.rendo.boots()] for how the variance-covariance matrix is derived
+\code{\link[REndo:vcov.rendo.boots]{vcov}} for how the variance-covariance matrix is derived
 
-[`confint()`][confint.rendo.boots()] for how confidence intervals are derived
+\code{\link[REndo:confint.rendo.boots]{confint}} for how confidence intervals are derived
 
 \code{\link[REndo:dataCopBMW]{dataCopBMW},
 \link[REndo:dataCopBMWMultiEndo]{dataCopBMWMultiEndo}} for detailed

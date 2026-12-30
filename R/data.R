@@ -226,13 +226,13 @@
 #' continuous endogenous regressors `P1` and `P2`, generated
 #' as an extension of DGP1 to the multiple endogenous regressor case (Remark 2.1).
 #' Both endogenous regressors are correlated with `X` (`delta1 = delta2 = 1`)
-#' and shows moderate endogeneity (`rho1 = rho2 = 0.5`).
+#' and show moderate endogeneity (`rho1 = rho2 = 0.5`).
 #' The true parameter values are: `mu = 1` (intercept),
 #' `beta = -1` (`X`), `alpha1 = 1` (`P1`),
 #' and `alpha2 = 1` (`P2`).
 #' The first-stage errors follow \eqn{\text{Gamma}(3,2)} where the
 #' distribution of \eqn{e} is closer to Gaussian than \eqn{\text{Gamma}(1,1)}
-#' making identification more challenging. It can be seen in Table 1 of J. Breitung
+#' making identification more challenging. It can be seen in Table 1 of Breitung
 #' et al. (2024) that the method correctly removes bias when \eqn{\delta = 1}.
 #'
 #' @usage data("dataCopBMWMultiEndo")
@@ -250,7 +250,7 @@
 "dataCopBMWMultiEndo"
 
 
-#' Simulated Dataset for 2sCOPEnp - Continuous Endogenous Regressor without
+#' Simulated Dataset for 2sCOPEnp - Continuous Endogenous Regressor with
 #' neither Gaussian Copula nor Mean-Dependence Model Assumption
 #'
 #' A dataset simulated with one continuous endogenous regressor
@@ -290,7 +290,7 @@
 #' obtained via the indicator function \eqn{P = \mathbf{1}\{\Phi(P^*) > 0.5\}},
 #' corresponding to a balanced binary treatment (approximately 50% treated).
 #' This dataset corresponds to Case 5 of the simulation study in Hu et al.
-#' (2025) and demonstrates the ability of 2sCOPEnp method to handle
+#' (2025) and demonstrates the ability of the 2sCOPEnp method to handle
 #' discrete endogenous regressors.
 #' The true parameter values are `mu = 0` for the intercept,
 #' `alpha = 1` for `P` and `beta = 2` for `X`.
@@ -312,14 +312,14 @@
 #' Simulated Dataset for 2sCOPEnp -  Multiple Endogenous and Exogenous Regressors with
 #' mixed continuous, ordered and factor variables
 #'
-#' @description A dataset simulated with to demonstrate how [copula2sCOPEnp()] interacts
+#' @description A dataset simulated to demonstrate how [copula2sCOPEnp()] interacts
 #' with different types of variables and multiple endogenous and exogenous regressors. The structural
 #' model here is:
 #' \deqn{y_i = \mu + \alpha_1 P_{1,i} + \alpha_2 P_{2,i} + \beta_1 X_{1,i} + \beta_2 X_{2,i} + \beta_3 X_{3,i} + \varepsilon_i}
 #'
 #' `P1` and `P2` are both endogenous regressors correlated with the structural error,
-#' \eqn{\rho_{P1. \varepsilon} = 0.5} and \eqn{\rho_{P2, \varepsilon} = 0.7} respectively.
-#' They are correlated with each other \eqn{\rho_{P1,P2} = 0.3}. `P1` is correlated with the
+#' \eqn{\rho_{P1, \varepsilon} = 0.5} and \eqn{\rho_{P2, \varepsilon} = 0.7} respectively.
+#' They are correlated with each other (\eqn{\rho_{P1,P2} = 0.3}). `P1` is correlated with the
 #' continuous exogenous regressor `X1`, and `P2` with the continuous exogenous regressor `X2`.
 #' `X3` is purely exogenous ordered control variable.
 #'
@@ -329,20 +329,20 @@
 #' because the correction term \eqn{\Phi^{-1}(\hat{F}(P_2 | X))} takes only 4 distinct values (one per ordered level),
 #' reducing detection power compared to a continuous endogenous regressor.
 #'
-#' The true parameter values are: `mu =1` (intercept), `alpha1 = -1` (`P1`), `alpha2 = 1`(`P2`, per ordered level),
-#' `beta1 =2` (`X1`), `beta2 = 0.5`(`X2`) and `beta3 = 1` (`X3`, per ordered level)
+#' The true parameter values are: `mu = 1` (intercept), `alpha1 = -1` (`P1`), `alpha2 = 1` (`P2`, per ordered level),
+#' `beta1 = 2` (`X1`), `beta2 = 0.5` (`X2`) and `beta3 = 1` (`X3`, per ordered level).
 #'
 #' @usage data("dataCop2sCOPEnpMulti")
 #' @format A data frame with 5000 observations on 6 variables:
 #' - `y`: a numeric vector representing the dependent variable.
 #' - `P1`: a numeric vector which is continuous and endogenous following a
 #'   lognormal distribution and correlated with structural error (\eqn{\rho = 0.5}) and with `X1`
-#' - `P2`: an ordered factor with 4 levels (low, medium, high and very high) endogenous.
+#' - `P2`: an endogenous ordered factor with 4 levels (low, medium, high and very_high).
 #'   `P2` is correlated with the structural error (\eqn{\rho = 0.7}) and with `X2`.
 #' - `X1`: a numeric vector which is continuous and exogenous.
 #'   It follows a  \eqn{N(0,1)} distribution and is correlated with `P1`.
 #' - `X2`: a numeric vector which is continuous and exogenous and approximately
-#'   follows a \eqn{N(0,1)} distribution. It is Correlated with `P2`.
+#'   follows a \eqn{N(0,1)} distribution. It is correlated with `P2`.
 #'   Note that this was kept continuous (not a factor) so that cross-validation for \eqn{\hat{F}(P_2 | X)}
 #'   finds a finite non-degenerate bandwidth rather than collapsing to exact category matching.
 #' - `X3`: an ordered factor with three levels (low, medium and high) purely exogenous.
@@ -419,7 +419,7 @@
 #' (Exp(1)), correlated with each other (rho_px = 0.5). The endogeneity
 #' strength is rho_pxi = 0.5. This dataset corresponds to another type of Case 2
 #' of Yang et al. (2025) and demonstrates a key advantage of
-#' 2sCOPE. The method is still consistently estimating, even when the endogenous regressor `P`
+#' 2sCOPE. The method still estimates consistently, even when the endogenous regressor `P`
 #' is normally distributed, because the identification comes from the non-normal
 #' exogenous regressor `X`.
 #' The true parameter values are `mu = 1` for the intercept,
@@ -504,7 +504,7 @@
 #' for `P2`, and `mu = 10` for the intercept. This was simulated as
 #' an extension to the dataset 'dataCopIMAContExo'. This dataset was created to test
 #' how well [copulaIMA()] works with an intercept and multiple endogenous regressors.
-#' N = 5000 to avoid the problem of finite sample bias.
+#' The sample size is N = 5000 to avoid the problem of finite sample bias.
 #'
 #' @usage data("dataCopIMAMultiEndo")
 #' @format A data frame with 5000 observations on 4 variables:
