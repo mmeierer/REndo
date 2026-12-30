@@ -166,28 +166,35 @@ over all possible discrete distributions on the observed values.
 
 The \code{plot()} method produces trace plots and posterior density
 plots side by side for each parameter, using the \pkg{coda} package.
-The \code{which} argument controls which set of parameters to display:
+The \code{params} argument controls which set of parameters to display:
 
 \describe{
-\item{\code{which = "structural"} (default)}{
+\item{\code{params = "structural"}}{
 Shows trace and posterior density for the structural parameters:
 the intercept \eqn{\alpha}, the endogenous regressor coefficients
 \eqn{\delta_1,\ldots,\delta_K}, the exogenous regressor coefficients
 \eqn{\beta_1,\ldots,\beta_L} (if any), and the error variance
 \eqn{\sigma^2}.
 }
-\item{\code{which = "rho"}}{
+\item{\code{params = "rho"}}{
 Shows trace and posterior density for the endogeneity strength
 parameters \eqn{\rho_1,\ldots,\rho_K}: the copula correlations
 between each endogenous regressor and the structural error.
 A positive \eqn{\rho_k} means OLS overestimates \eqn{\delta_k};
 A negative \eqn{\rho_k} means OLS underestimates \eqn{\delta_k}.
 }
-\item{\code{which = "both"}}{
+\item{\code{params = "all"} (default)}{
 Shows plots for structural parameters followed by endogeneity
 correlations.
 }
 }
+
+Instead of a set, \code{params} also takes exact parameter names as returned by
+\code{coef()}. Sets and names can be combined, for example
+\code{params = c("structural", "rho_z1")}.
+
+Further arguments are passed on to the plot method of the \pkg{coda} package, for
+example \code{trace = FALSE} to only show the densities.
 
 \strong{How to read the plots:}
 \describe{
@@ -241,7 +248,7 @@ res_bayes <- copulaBayes(
   verbose        = TRUE
 )
 summary(res_bayes)
-plot(res_bayes, which = "both")
+plot(res_bayes)
 
 # Use the fitted object with the coda package: Draws after burn-in and thinning
 coda::HPDinterval(as.mcmc(res_bayes))
@@ -263,14 +270,14 @@ res_bayes_multi <- copulaBayes(
   verbose        = TRUE
 )
 summary(res_bayes_multi)
-plot(res_bayes_multi, which = "both")
+plot(res_bayes_multi, params = "rho")
 }
 
 }
 \references{
 Park, S. and Gupta, S., (2012), "Handling Endogenous Regressors by
   Joint Estimation Using Copulas",
-  Marketing Science, 31(4), 567-86. \doi{10.1287/mksc.1120.0718}
+  \emph{Marketing Science}, 31(4), 567-86. \doi{10.1287/mksc.1120.0718}
 
 Haschka, R. E. (2025) Bayesian Inference for Joint Estimation Models
 Using Copulas to Handle Endogenous Regressors.

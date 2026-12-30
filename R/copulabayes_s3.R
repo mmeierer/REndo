@@ -181,38 +181,49 @@ print.summary.rendo.copula.bayes <- function(x, ...) {
 
 # Trace and density plot of the retained draws, 1 row per param
 # - Forward to coda::plot(), incl `...` which is passed on
-# - Parameter selection: parm (exact) + regex.parm (regex of params)
-#   - Both: set union (combination of selection by both)
-#   - None given: All params in coef()
+# - params: which params to plot. union(groups, exact names)
+#   - "all": All params of as.mcmc(), which are the ones in coef()
+#   - "structural": Coefs of the structural model and sigma2
+#   - "rho": All rhos
+#   - A group has priority over a param of the same name (eg regressor named "all")
 #
 #' @importFrom coda as.mcmc
 #' @export
-plot.rendo.copula.bayes <- function(x, parm = NULL, regex.parm = NULL, ...) {
+plot.rendo.copula.bayes <- function(x, params = "all", ...) {
   chain.retained <- as.mcmc(x)
   names.params <- colnames(chain.retained)
 
-  # For each regex: Match names. list(c("rho_z1", "rho_z2"))
-  l.matched <- lapply(regex.parm, grep, x = names.params, value = TRUE)
+  l.colnames <- copulabayes_chain_colnames(
+    names.endo = x$labels.endo,
+    names.exo = x$labels.exo
+  )
+  l.groups <- list(
+    all = names.params,
+    structural = c(x$names.main.coefs, l.colnames$sigma2),
+    rho = l.colnames$rho
+  )
 
-  # Every name and every regex has to exist/match a param
-  not.found <- c(setdiff(parm, names.params), regex.parm[lengths(l.matched) == 0])
-  if (length(not.found) > 0) {
+  # Replace groups by their params
+  is.group <- params %in% names(l.groups)
+  names.selected <- unlist(l.groups[params[is.group]])
+
+  # add everything else at its exact original name
+  names.selected <- c(names.selected, params[!is.group])
+
+  # error for given params not in the actual params
+  not.found <- setdiff(names.selected, names.params)
+  if (length(names.selected) == 0 || length(not.found) > 0) {
     # fmt: skip
     stop(
-      "No parameter found for: ", toString(not.found), ". Available: ", toString(names.params), ".",
+      "No parameter found for 'params': ", toString(not.found),
+      ". Use \"all\", \"structural\", \"rho\", or parameter names as in coef().",
       call. = FALSE
     )
   }
 
-  names.selected <- c(parm, unlist(l.matched))
-  # if none are selected, select all
-  if (length(names.selected) == 0) {
-    names.selected <- names.params
-  }
-
-  # %in%: Every param only once and in the order of coef()
+  # %in%: Every param only once and in the order of as.mcmc() (chain w/ main coefs)
   plot(chain.retained[, names.params %in% names.selected, drop = FALSE], ...)
 
-  # return object: Allows chaining + coda returns NULL (and no plot object)
+  # return object: For chaining + coda returns NULL and not a plot object
   return(invisible(x))
 }
